@@ -1,5 +1,5 @@
 <template>
-  <div v-if="!isEvaluating">
+  <div v-if="!isEvaluating" class="wrapper">
     <ClientOnly>
       <div v-for="(term, index) in selectedTerms" :key="index">
         <img
@@ -12,9 +12,9 @@
           autoplay
           controls
         />
-        <p v-if="currentTermIndex === index && learningStyle === 'verbal'">
+        <h1 v-if="currentTermIndex === index && learningStyle === 'verbal'">
           {{ term.name }}
-        </p>
+        </h1>
       </div>
     </ClientOnly>
   </div>
@@ -31,3 +31,10 @@ defineProps<{
 
 const { learningStyle } = useLearningStyle();
 </script>
+
+<style scoped>
+img {
+  width: 80vw;
+  height: 80vh;
+}
+</style>

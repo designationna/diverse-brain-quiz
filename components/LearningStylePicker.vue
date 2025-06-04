@@ -1,9 +1,17 @@
 <template>
-  <div>
-    <label v-for="style in styles" :key="style">
-      <input type="radio" :value="style" v-model="currentStyle" />
-      {{ style }}
-    </label>
+  <div class="wrapper">
+    <div class="learning-style">
+      <h1>Pick your learning Style</h1>
+      <div class="buttons">
+        <button
+          v-for="style in styles"
+          :key="style"
+          @click="setLearningStyle(style)"
+        >
+          {{ style }}
+        </button>
+      </div>
+    </div>
   </div>
 </template>
 
@@ -12,9 +20,21 @@ import { useLearningStyle } from "~/composables/useLearningStyle";
 
 const styles = ["visual", "auditory", "verbal"];
 const { learningStyle, setLearningStyle } = useLearningStyle();
-
-const currentStyle = learningStyle;
-watch(currentStyle, (val) => {
-  setLearningStyle(val);
-});
 </script>
+
+<style lang="css" scoped>
+.learning-style {
+  background: #e0a890;
+  margin: 0 auto;
+  width: 60vw;
+  border-radius: 3em;
+  padding: 3em;
+}
+
+.buttons {
+  display: flex;
+  justify-content: space-between;
+  max-width: 70%;
+  margin: 2em auto;
+}
+</style>

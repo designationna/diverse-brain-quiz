@@ -1,8 +1,8 @@
 import { ref } from "vue";
 
-type LearningStyle = "visual" | "auditory" | "verbal";
+type LearningStyle = "visual" | "auditory" | "verbal" | null;
 
-const learningStyle = ref<LearningStyle>("visual");
+const learningStyle = ref<LearningStyle>(null);
 
 export function useLearningStyle() {
   return {

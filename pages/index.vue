@@ -1,22 +1,32 @@
 <template>
-  <div>
-    <LearningStylePicker />
+  <div class="wrapper-main">
+    <LearningStylePicker v-if="learningStyle === null" />
 
     <QuizDisplay
+      v-else
       :selectedTerms="selectedTerms"
       :currentTermIndex="currentTermIndex"
       :isEvaluating="isEvaluating"
     />
 
     <QuizEvaluation
-      v-if="isEvaluating"
+      v-if="isEvaluating && !showMissed"
       :guessed="guessed"
       :allGuessed="allGuessed"
-      :missedItems="missedItems"
-      :showMissed="showMissed"
       @guess="onGuess"
       @reveal="revealMissing"
     />
+
+    <div class="final-score" v-if="showMissed">
+      <h1>You reached {{ guessed.length }} / {{ selectedTerms.length }}</h1>
+      <p v-if="missedItems.length">
+        and you missed:
+        <span v-for="(item, key) in missedItems" :key
+          >{{ item
+          }}<template v-if="key !== missedItems.length - 1">, </template></span
+        >
+      </p>
+    </div>
   </div>
 </template>
 
@@ -25,6 +35,8 @@ import { ref, computed, onMounted } from "vue";
 import QuizDisplay from "@/components/QuizDisplay.vue";
 import QuizEvaluation from "@/components/QuizEvaluation.vue";
 import LearningStylePicker from "@/components/LearningStylePicker.vue";
+
+const { learningStyle } = useLearningStyle();
 
 type Term = {
   name: string;
@@ -69,6 +81,15 @@ const missedItems = computed(() =>
 );
 
 onMounted(() => {
+  watch(learningStyle, (val) => {
+    if (val) {
+      startQuiz();
+    }
+  });
+});
+
+function startQuiz() {
+  //   currentTermIndex.value++;
   const interval = setInterval(() => {
     if (currentTermIndex.value >= selectedTerms.length - 1) {
       isEvaluating.value = true;
@@ -77,7 +98,7 @@ onMounted(() => {
       currentTermIndex.value++;
     }
   }, 2000);
-});
+}
 
 function onGuess(event: KeyboardEvent) {
   const target = event.target as HTMLInputElement;
@@ -96,3 +117,18 @@ function revealMissing() {
   showMissed.value = true;
 }
 </script>
+
+<style>
+.wrapper-main {
+  height: 100vh;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.final-score p {
+  text-align: center;
+  font-size: 1.5em;
+}
+</style>

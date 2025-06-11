@@ -114,6 +114,13 @@ function onGuess(event: KeyboardEvent) {
 }
 
 function revealMissing() {
+  fetch("http://localhost:3001/api/scores", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      score: guessed.value.length,
+    }),
+  });
   showMissed.value = true;
 }
 </script>

@@ -2,31 +2,16 @@
   <div class="wrapper-main">
     <LearningStylePicker v-if="learningStyle === null" />
 
-    <QuizDisplay
-      v-else
-      :selectedTerms="selectedTerms"
-      :currentTermIndex="currentTermIndex"
-      :isEvaluating="isEvaluating"
-    />
+    <QuizDisplay v-else :selectedTerms="selectedTerms" :currentTermIndex="currentTermIndex"
+      :isEvaluating="isEvaluating" />
 
-    <QuizEvaluation
-      v-if="isEvaluating && !showMissed"
-      :guessed="guessed"
-      :allGuessed="allGuessed"
-      @guess="onGuess"
-      @reveal="revealMissing"
-    />
+    <!-- <QuizDisplay :selectedTerms="selectedTerms" :currentTermIndex="currentTermIndex" :isEvaluating="isEvaluating" /> -->
 
-    <div class="final-score" v-if="showMissed">
-      <h1>You reached {{ guessed.length }} / {{ selectedTerms.length }}</h1>
-      <p v-if="missedItems.length">
-        and you missed:
-        <span v-for="(item, key) in missedItems" :key
-          >{{ item
-          }}<template v-if="key !== missedItems.length - 1">, </template></span
-        >
-      </p>
-    </div>
+    <QuizRecall v-if="isEvaluating && !showMissed" :guessed="guessed" :all-terms="selectedTerms.map(t => t.name)"
+      @guess="onGuess" @reveal="revealMissing" />
+
+    <QuizEvaluation v-if="isEvaluating && showMissed" :guessed="guessed" :all-terms="selectedTerms.map(t => t.name)" />
+
   </div>
 </template>
 
@@ -81,6 +66,9 @@ const missedItems = computed(() =>
 );
 
 onMounted(() => {
+  setTimeout(() => {
+    // learningStyle.value = 'auditory'
+  }, 200)
   watch(learningStyle, (val) => {
     if (val) {
       startQuiz();
@@ -118,7 +106,10 @@ function revealMissing() {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
-      score: guessed.value.length,
+      score: {
+        score: guessed.value.length,
+        mode: learningStyle.value,
+      },
     }),
   });
   showMissed.value = true;
@@ -128,6 +119,7 @@ function revealMissing() {
 <style>
 .wrapper-main {
   height: 100vh;
+  width: 100vw;
   position: relative;
   display: flex;
   justify-content: center;

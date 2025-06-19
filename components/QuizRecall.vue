@@ -1,0 +1,358 @@
+<template>
+  <div class="container">
+    <div class="main-card">
+      <h1 class="question-title">
+        <span class="brain-emoji">🧠</span>
+        What did you remember?
+      </h1>
+
+      <div class="input-area">
+        <textarea placeholder="💡 Gib hier alle Begriffe ein, an die du dich erinnerst..." class="memory-input"
+          id="memoryInput" @keyup="onGuess"></textarea>
+      </div>
+
+      <button class="finish-button" @click="finishQuiz">
+        ✨ Quiz abschließen
+      </button>
+    </div>
+
+    <div class="side-card">
+      <div class="progress-indicator">
+        <div class="progress-text">Quiz Fortschritt</div>
+        <div class="progress-bar">
+          <div class="progress-fill"></div>
+        </div>
+      </div>
+
+      <h2 class="sidebar-title">
+        <span>📝</span>
+        Guessed:
+      </h2>
+      <div class="guessed-list" id="guessedList">
+
+        <div v-if="props.guessed.length === 0" class="empty-state">
+          Beginne zu tippen, um deine Eingaben hier zu sehen...
+        </div>
+
+        <template v-else>
+          <div v-for="(guess, index) in guessed" class="guessed-item">
+            <div class="check-icon">✓</div>
+            <span>{{ guess }}</span>
+          </div>
+        </template>
+      </div>
+    </div>
+  </div>
+</template>
+
+<script setup lang="ts">
+const props = defineProps<{
+  guessed: string[];
+  allTerms: string[];
+}>();
+
+const emit = defineEmits<{
+  (e: "guess", event: KeyboardEvent): void;
+  (e: "reveal"): void;
+}>();
+
+function onGuess(event: KeyboardEvent) {
+  emit("guess", event);
+  if (props.allTerms.length == props.guessed.length) {
+    setTimeout(() => {
+      emit('reveal')
+    }, 500);
+  }
+  const progress = document.querySelector('.progress-fill') as HTMLElement
+  progress?.style.setProperty('--progress', JSON.stringify(props.guessed.length / props.allTerms.length * 100) + '%')
+}
+
+function finishQuiz(event?: MouseEvent) {
+  if (event) {
+    const button = event?.target as HTMLElement
+    button.style.transform = 'scale(0.95)';
+
+    setTimeout(() => {
+      button.style.transform = '';
+      emit('reveal')
+    }, 150);
+  } else {
+    emit('reveal')
+  }
+}
+</script>
+
+<style scoped>
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 24px;
+  align-items: start;
+  padding: 1em;
+}
+
+.main-card {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(20px);
+  border-radius: 32px;
+  padding: 40px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  position: relative;
+}
+
+.side-card {
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(20px);
+  border-radius: 24px;
+  padding: 32px;
+  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  position: sticky;
+  top: 20px;
+}
+
+.question-title {
+  font-size: 32px;
+  font-weight: 800;
+  color: #2d3748;
+  margin-bottom: 32px;
+  letter-spacing: -0.5px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.brain-emoji {
+  font-size: 36px;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+.input-area {
+  position: relative;
+  margin-bottom: 32px;
+}
+
+.memory-input {
+  width: 100%;
+  min-height: 200px;
+  padding: 24px;
+  border: 3px solid #e2e8f0;
+  border-radius: 20px;
+  font-size: 18px;
+  font-family: inherit;
+  font-weight: 500;
+  color: #2d3748;
+  background: linear-gradient(135deg, #f7fafc 0%, #edf2f7 100%);
+  resize: vertical;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  line-height: 1.6;
+}
+
+.memory-input:focus {
+  outline: none;
+  border-color: #667eea;
+  box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+  background: #fff;
+}
+
+.memory-input::placeholder {
+  color: #a0aec0;
+  font-style: italic;
+}
+
+.finish-button {
+  width: 100%;
+  padding: 20px 32px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border: none;
+  border-radius: 20px;
+  font-size: 18px;
+  font-weight: 700;
+  color: white;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+.finish-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 35px rgba(102, 126, 234, 0.4);
+}
+
+.finish-button:active {
+  transform: translateY(0);
+}
+
+.finish-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s;
+}
+
+.finish-button:hover::before {
+  left: 100%;
+}
+
+.sidebar-title {
+  font-size: 24px;
+  font-weight: 700;
+  color: #2d3748;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.guessed-list {
+  background: linear-gradient(135deg, #e6fffa 0%, #b2f5ea 100%);
+  border-radius: 16px;
+  padding: 20px;
+  border: 2px solid #81e6d9;
+}
+
+.guessed-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  background: rgba(255, 255, 255, 0.7);
+  border-radius: 12px;
+  margin-bottom: 8px;
+  font-weight: 600;
+  color: #2d3748;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  transition: all 0.2s ease;
+  animation: slideIn 0.3s ease both;
+  min-width: 13.5em;
+}
+
+.guessed-item:hover {
+  transform: translateX(4px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.guessed-item:last-child {
+  margin-bottom: 0;
+}
+
+.check-icon {
+  width: 20px;
+  height: 20px;
+  background: #48bb78;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.empty-state {
+  text-align: center;
+  color: #718096;
+  font-style: italic;
+  padding: 20px;
+}
+
+.progress-indicator {
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 24px;
+  text-align: center;
+}
+
+.progress-text {
+  font-size: 14px;
+  color: #4a5568;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.5);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  --progress: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, #48bb78, #38a169);
+  border-radius: 4px;
+  transition: width 0.3s ease;
+  width: var(--progress);
+}
+
+@media (max-width: 768px) {
+  .container {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .main-card,
+  .side-card {
+    padding: 24px;
+  }
+
+  .question-title {
+    font-size: 24px;
+  }
+
+  .memory-input {
+    min-height: 150px;
+    font-size: 16px;
+  }
+
+  .side-card {
+    position: static;
+  }
+}
+
+/* Touch feedback */
+.finish-button:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.3);
+}
+
+.memory-input:focus {
+  -webkit-tap-highlight-color: transparent;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+</style>

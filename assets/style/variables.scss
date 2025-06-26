@@ -1,0 +1,9 @@
+@use './variables/_spacings.scss' as *;
+@use './variables/_colors.scss' as *;
+@use './variables/_fonts.scss' as *;
+
+:root {
+  --bezier-smooth: cubic-bezier(0.97, 0, 0.22, 1);
+  --bezier-smooth-out: cubic-bezier(0.3, 0.9, 0.3, 1);
+  --bezier-smooth-in: cubic-bezier(0.8, 0, 1, 1);
+}

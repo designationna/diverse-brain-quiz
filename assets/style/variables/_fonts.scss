@@ -1,0 +1,28 @@
+:root {
+  --font--base: 16px; // base (16px)
+  --font--s: 0.75em; // body small / h5
+  --font--m: 1.445em; // h4
+  --font--l: 1.7em; // h3
+  --font--xl: 2.1em; // h2
+  --font--2xl: 2.75em; // h1
+  --font--3xl: 2.75em; // not used
+
+  @screen m {
+    --font--base: 20px; // base (16px @768px viewport width)
+    --font--l: 1.8em; // h3
+    --font--xl: 1.625em; // h2
+    --font--2xl: 2em; // h1
+    --font--3xl: 2em; // not used
+  }
+
+  @screen l {
+    // --font--base: min(calc(1.666vw), 33px); // base (24px @ 1440px viewport width)
+    --font-base: 20px;
+    --font--s: 0.75em; // body small / h5
+    --font--m: 1.7em; // h4
+    --font--l: 2em; // h3
+    --font--xl: 3.1em; // h2
+    --font--2xl: 4.583333em; // h1
+    --font--3xl: 4.583333em; // not used
+  }
+}

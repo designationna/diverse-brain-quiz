@@ -1,0 +1,34 @@
+:root {
+  --white: #ffffff;
+  --black: #000000;
+
+  --text-primary: #2d3748;
+  --text-secondary: #4a5568;
+  --text-muted: #718096;
+
+  --bg-card: rgba(255, 255, 255, 0.95);
+  --bg-card-secondary: rgba(255, 255, 255, 0.9);
+
+  --border-card: rgba(255, 255, 255, 0.2);
+
+  --shadow-light: rgba(0, 0, 0, 0.1);
+  --shadow-strong: rgba(0, 0, 0, 0.15);
+
+  /* Hauptfarben (Modi & Akzente) */
+  --indigo-light: #667eea;
+  --indigo-dark: #764ba2;
+
+  --orange-light: #ed8936;
+  --orange-dark: #dd6b20;
+
+  --green-light: #48bb78;
+  --green-dark: #38a169;
+
+  --purple-light: #9f7aea;
+  --purple-dark: #805ad5;
+
+  /* Hintergrundfarben für animierte Kreise */
+  --float-white: white;
+  --float-gold: #ffd700;
+  --float-red: #ff6b6b;
+}

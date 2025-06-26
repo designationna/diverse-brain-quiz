@@ -1,6 +1,6 @@
 <template>
-  <div class="container">
-    <div class="main-card">
+  <div class="wrapper">
+    <div class="container">
       <h1 class="question-title">
         <span class="brain-emoji">🧠</span>
         What did you remember?
@@ -11,12 +11,12 @@
           id="memoryInput" @keyup="onGuess"></textarea>
       </div>
 
-      <button class="finish-button" @click="finishQuiz">
+      <button class="style-button secondary" @click="finishQuiz">
         ✨ Quiz abschließen
       </button>
     </div>
 
-    <div class="side-card">
+    <div class="container">
       <div class="progress-indicator">
         <div class="progress-text">Quiz Fortschritt</div>
         <div class="progress-bar">
@@ -83,7 +83,7 @@ function finishQuiz(event?: MouseEvent) {
 </script>
 
 <style scoped>
-.container {
+.wrapper {
   max-width: 1000px;
   margin: 0 auto;
   display: grid;
@@ -91,27 +91,6 @@ function finishQuiz(event?: MouseEvent) {
   gap: 24px;
   align-items: start;
   padding: 1em;
-}
-
-.main-card {
-  background: rgba(255, 255, 255, 0.95);
-  backdrop-filter: blur(20px);
-  border-radius: 32px;
-  padding: 40px;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  position: relative;
-}
-
-.side-card {
-  background: rgba(255, 255, 255, 0.9);
-  backdrop-filter: blur(20px);
-  border-radius: 24px;
-  padding: 32px;
-  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  position: sticky;
-  top: 20px;
 }
 
 .question-title {

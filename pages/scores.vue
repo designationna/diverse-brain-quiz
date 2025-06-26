@@ -3,7 +3,7 @@
   <div class="bg-element"></div>
   <div class="bg-element"></div>
 
-  <div class="container">
+  <div class="wrapper">
 
     <div class="stats-overview">
       <div class="stat-card">
@@ -225,53 +225,8 @@ function animateNumberWithComma(element, start, end) {
 }
 </script>
 <style lang="css">
-.bg-element {
-  position: absolute;
-  border-radius: 50%;
-  opacity: 0.1;
-  animation: float 10s ease-in-out infinite;
-}
 
-.bg-element:nth-child(1) {
-  width: 120px;
-  height: 120px;
-  background: #fff;
-  top: 10%;
-  left: 8%;
-  animation-delay: 0s;
-}
-
-.bg-element:nth-child(2) {
-  width: 160px;
-  height: 160px;
-  background: #ffd700;
-  top: 65%;
-  right: 12%;
-  animation-delay: 4s;
-}
-
-.bg-element:nth-child(3) {
-  width: 90px;
-  height: 90px;
-  background: #ff6b6b;
-  bottom: 20%;
-  left: 20%;
-  animation-delay: 8s;
-}
-
-@keyframes float {
-
-  0%,
-  100% {
-    transform: translateY(0px) rotate(0deg);
-  }
-
-  50% {
-    transform: translateY(-40px) rotate(180deg);
-  }
-}
-
-.container {
+.wrapper {
   max-width: 1200px;
   margin: 0 auto;
   position: relative;

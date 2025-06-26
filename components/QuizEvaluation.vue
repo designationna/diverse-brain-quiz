@@ -92,13 +92,13 @@ onMounted(() => {
         }
     });
 
-    const interval = setInterval(() => {
-        autoRedirect.value -= 1
-        if (autoRedirect.value <= 0) {
-            clearInterval(interval)
-            location.reload()
-        }
-    }, 1000)
+    // const interval = setInterval(() => {
+    //     autoRedirect.value -= 1
+    //     if (autoRedirect.value <= 0) {
+    //         clearInterval(interval)
+    //         location.reload()
+    //     }
+    // }, 1000)
 })
 
 function animateNumber(element: HTMLElement, start: number, end: number, suffix: string) {

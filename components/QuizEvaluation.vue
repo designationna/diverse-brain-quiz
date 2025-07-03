@@ -5,13 +5,13 @@
         <h1 class="results-title">Quiz abgeschlossen!</h1>
 
         <div class="score-display">
-            <div class="score-number">{{ rememberedCount }} / {{ allTerms.length }}</div>
+            <div class="score-number">{{ rememberedCount }} / {{ selectedTerms.length }}</div>
             <div class="score-text">Begriffe richtig erinnert</div>
         </div>
 
         <div class="stats-grid">
             <div class="stat-item">
-                <div class="stat-number">{{ rememberedCount / allTerms.length * 100 }}%</div>
+                <div class="stat-number">{{ rememberedCount / selectedTerms.length * 100 }}%</div>
                 <div class="stat-label">Erfolgsrate</div>
             </div>
             <div class="stat-item">
@@ -30,7 +30,7 @@
                 Du hast diese Begriffe verpasst:
             </div>
             <div class="missed-items">
-                <span v-for="item in missedWords" class="missed-item">{{ item }}</span>
+                <span v-for="item in missedWords" class="missed-item">{{ item.name }}</span>
             </div>
         </div>
 
@@ -52,16 +52,11 @@
 </template>
 
 <script setup lang="ts">
-const props = defineProps<{
-    guessed: string[];
-    allTerms: string[];
-}>();
+const {guessed, selectedTerms, resetQuiz} = useQuiz()
 
-const rememberedCount = computed(() => props.guessed.length)
-const missedCount = computed(() => props.allTerms.length - props.guessed.length)
-const missedWords = computed(() =>
-    props.allTerms.filter((name) => !props.guessed.includes(name))
-);
+const rememberedCount = computed(() => guessed.value.length)
+const missedCount = computed(() => selectedTerms.value.length - guessed.value.length)
+const missedWords = computed(() => selectedTerms.value.filter((term) => !guessed.value.includes(term.name)));
 
 const redirectTime = 30
 const autoRedirect = ref(30)
@@ -73,7 +68,7 @@ function restartQuiz(event: MouseEvent) {
     button.style.transform = 'scale(0.95)';
     setTimeout(() => {
         button.style.transform = '';
-        location.reload()
+        resetQuiz()
     }, 150);
 }
 

@@ -8,7 +8,7 @@
 
       <div class="input-area">
         <textarea placeholder="💡 Gib hier alle Begriffe ein, an die du dich erinnerst..." class="memory-input"
-          id="memoryInput" @keyup="onGuess"></textarea>
+          id="memoryInput" @keyup="keyUpHandler"></textarea>
       </div>
 
       <button class="style-button secondary" @click="finishQuiz">
@@ -30,7 +30,7 @@
       </h2>
       <div class="guessed-list" id="guessedList">
 
-        <div v-if="props.guessed.length === 0" class="empty-state">
+        <div v-if="guessed.length === 0" class="empty-state">
           Beginne zu tippen, um deine Eingaben hier zu sehen...
         </div>
 
@@ -46,25 +46,13 @@
 </template>
 
 <script setup lang="ts">
-const props = defineProps<{
-  guessed: string[];
-  allTerms: string[];
-}>();
 
-const emit = defineEmits<{
-  (e: "guess", event: KeyboardEvent): void;
-  (e: "reveal"): void;
-}>();
+const { guessed, selectedTerms, onGuess, showEvaluation } = useQuiz()
 
-function onGuess(event: KeyboardEvent) {
-  emit("guess", event);
-  if (props.allTerms.length == props.guessed.length) {
-    setTimeout(() => {
-      emit('reveal')
-    }, 500);
-  }
+function keyUpHandler(event: KeyboardEvent) {
+  onGuess(event)
   const progress = document.querySelector('.progress-fill') as HTMLElement
-  progress?.style.setProperty('--progress', JSON.stringify(props.guessed.length / props.allTerms.length * 100) + '%')
+  progress?.style.setProperty('--progress', JSON.stringify(guessed.value.length / selectedTerms.value.length * 100) + '%')
 }
 
 function finishQuiz(event?: MouseEvent) {
@@ -74,10 +62,10 @@ function finishQuiz(event?: MouseEvent) {
 
     setTimeout(() => {
       button.style.transform = '';
-      emit('reveal')
+      showEvaluation()
     }, 150);
   } else {
-    emit('reveal')
+    showEvaluation()
   }
 }
 </script>

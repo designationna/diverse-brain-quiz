@@ -1,30 +1,24 @@
 <template>
-  <div v-if="!isEvaluating" class="term-container">
+  <div class="term-container">
     <ClientOnly>
       <div v-for="(term, index) in selectedTerms" :key="index">
-        <img v-if="currentTermIndex === index && learningStyle === 'visual'" :src="term.img" />
-        <div v-if="currentTermIndex === index && learningStyle === 'auditory'">
-          <!-- <span class="icon">🔊</span> -->
-          <audio :src="term.audio" autoplay loop controls />
-        </div>
-        <h1 v-if="currentTermIndex === index && learningStyle === 'verbal'">
-          {{ term.name }}
-        </h1>
+        <template v-if="currentTermIndex == index">
+          <img v-if="learningStyle === 'visual'" :src="term.img" />
+          <div v-if="learningStyle === 'auditory'">
+            <!-- <span class="icon">🔊</span> -->
+            <audio :src="term.audio" autoplay loop controls />
+          </div>
+          <h1 v-if="learningStyle === 'verbal'">
+            {{ term.name }}
+          </h1>
+        </template>
       </div>
     </ClientOnly>
   </div>
 </template>
 
 <script setup lang="ts">
-import { useLearningStyle } from "~/composables/useLearningStyle";
-
-defineProps<{
-  selectedTerms: { name: string; img: string; audio: string }[];
-  currentTermIndex: number;
-  isEvaluating: boolean;
-}>();
-
-const { learningStyle } = useLearningStyle();
+const { learningStyle, currentTermIndex, selectedTerms } = useQuiz()
 </script>
 
 <style scoped>

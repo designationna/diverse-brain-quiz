@@ -8,19 +8,19 @@
         <p class="subtitle">Wähle deinen bevorzugten Lernstil aus</p>
         
         <div class="learning-styles">
-            <button class="style-button" @click="setLearningStyle('visual')">
+            <button class="style-button" @click="learningStyle = 'visual'">
                 visual
             </button>
-            <button class="style-button" @click="setLearningStyle('auditory')">
+            <button class="style-button" @click="learningStyle = 'auditory'">
                 auditory
             </button>
-            <button class="style-button" @click="setLearningStyle('verbal')">
+            <button class="style-button" @click="learningStyle = 'verbal'">
                 verbal
             </button>
 
             <span class="separator"></span>
 
-            <div class="style-button mixed-mode">
+            <div class="style-button mixed-mode" @click="learningStyle = 'mixed'">
                 Mixed Mode
             </div>
         </div>
@@ -30,10 +30,8 @@
 </template>
 
 <script setup lang="ts">
-import { useLearningStyle } from "~/composables/useLearningStyle";
-
 const styles = ["visual", "auditory", "verbal", "mixed"];
-const { setLearningStyle } = useLearningStyle();
+const { learningStyle } = useQuiz()
 </script>
 
 <style lang="scss">

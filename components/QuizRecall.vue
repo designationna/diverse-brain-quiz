@@ -3,22 +3,26 @@
     <div class="container">
       <h1 class="question-title">
         <span class="brain-emoji">🧠</span>
-        What did you remember?
+        {{ $t('recall.title') }}
       </h1>
 
       <div class="input-area">
-        <textarea placeholder="💡 Gib hier alle Begriffe ein, an die du dich erinnerst..." class="memory-input"
-          id="memoryInput" @keyup="keyUpHandler"></textarea>
+        <textarea
+          :placeholder="$t('recall.inputPlaceholder')"
+          class="memory-input"
+          id="memoryInput"
+          @keyup="keyUpHandler"
+        ></textarea>
       </div>
 
       <button class="style-button secondary" @click="finishQuiz">
-        ✨ Quiz abschließen
+        ✨ {{ $t('recall.finish') }}
       </button>
     </div>
 
     <div class="container">
       <div class="progress-indicator">
-        <div class="progress-text">Quiz Fortschritt</div>
+        <div class="progress-text">{{ $t('recall.progress') }}</div>
         <div class="progress-bar">
           <div class="progress-fill"></div>
         </div>
@@ -26,12 +30,12 @@
 
       <h2 class="sidebar-title">
         <span>📝</span>
-        Guessed:
+        {{ $t('recall.guessed') }}
       </h2>
-      <div class="guessed-list" id="guessedList">
 
+      <div class="guessed-list" id="guessedList">
         <div v-if="guessed.length === 0" class="empty-state">
-          Beginne zu tippen, um deine Eingaben hier zu sehen...
+          {{ $t('recall.emptyState') }}
         </div>
 
         <template v-else>
@@ -44,6 +48,7 @@
     </div>
   </div>
 </template>
+
 
 <script setup lang="ts">
 

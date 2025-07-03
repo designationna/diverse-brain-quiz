@@ -1,26 +1,29 @@
 <template>
-    <div class="results-container">
-        <div class="brain-celebration">🧠✨</div>
+  <div class="results-container">
+    <div class="brain-celebration">🧠✨</div>
 
-        <h1 class="results-title">Willkommen zum Quiz</h1>
+    <h1 class="results-title">{{ $t('tutorial.title') }}</h1>
 
-        <p>
-        Dir werden gleich mehrere<strong> Begriffe</strong> in deinem angegebebenen Lerntyp angezeigt. Schau sie dir genau an.
-      </p>
-      <p>
-        Danach wirst du gebeten, dich an die Begriffe zu erinnern. Gib sie über die Tastatur ein. (Keine Sorge - Groß- und Kleinschreibung spielt keine Rolle.)
-      </p>
+    <p>
+      {{ $t('tutorial.introPart1') }}
+      <strong>{{ $t('tutorial.importantWord') }}</strong>
+      {{ $t('tutorial.introPart2') }}
+    </p>
+    <p>
+      {{ $t('tutorial.instructions') }}
+    </p>
 
-        <div class="action-buttons">
-            <button class="btn btn-secondary" @click="resetQuiz">
-                zurück
-            </button>
-            <button class="btn btn-primary" @click="showQuiz">
-                Quiz Starten
-            </button>
-        </div>
+    <div class="action-buttons">
+      <button class="btn btn-secondary" @click="resetQuiz">
+        {{ $t('tutorial.back') }}
+      </button>
+      <button class="btn btn-primary" @click="showQuiz">
+        {{ $t('tutorial.startQuiz') }}
+      </button>
     </div>
+  </div>
 </template>
+
 
 <script setup lang="ts">
 const { showQuiz, resetQuiz } = useQuiz()

@@ -1,37 +1,44 @@
 <template>
-    <div class="container max-w-[22.5rem] text-center">
-        <div class="brain-icon">
-            🧠
-        </div>
-        
-        <h1 class="title">Pick your learning Style</h1>
-        <p class="subtitle">Wähle deinen bevorzugten Lernstil aus</p>
-        
-        <div class="learning-styles">
-            <button class="style-button" @click="learningStyle = 'visual'">
-                visual
-            </button>
-            <button class="style-button" @click="learningStyle = 'auditory'">
-                auditory
-            </button>
-            <button class="style-button" @click="learningStyle = 'verbal'">
-                verbal
-            </button>
-
-            <span class="separator"></span>
-
-            <div class="style-button mixed-mode" @click="learningStyle = 'mixed'">
-                Mixed Mode
-            </div>
-        </div>
-        
-        <p class="footer-text">Teil der "The Diverse Brain" Ausstellung</p>
+  <div class="container max-w-[22.5rem] text-center">
+    <div class="brain-icon">
+      🧠
     </div>
+
+    <h1 class="title">{{ $t('learning.pickTitle') }}</h1>
+    <p class="subtitle">{{ $t('learning.pickSubtitle') }}</p>
+
+    <div class="learning-styles">
+      <button class="style-button" @click="learningStyle = 'visual'">
+        {{ $t('learning.visual') }}
+      </button>
+      <button class="style-button" @click="learningStyle = 'auditory'">
+        {{ $t('learning.auditory') }}
+      </button>
+      <button class="style-button" @click="learningStyle = 'verbal'">
+        {{ $t('learning.verbal') }}
+      </button>
+
+      <span class="separator"></span>
+
+      <div class="style-button mixed-mode" @click="learningStyle = 'mixed'">
+        {{ $t('learning.mixed') }}
+      </div>
+    </div>
+
+    <p class="footer-text">
+      {{ $t('learning.footer') }}
+    </p>
+    <div class="flex gap-xs justify-center pt-s">
+        <img @click="i18n.setLocale('de')" class="size-m object-cover rounded-full" src="/assets/img/de.png">
+        <img @click="i18n.setLocale('en')" class="size-m object-cover rounded-full" src="/assets/img/en.png">
+    </div>
+  </div>
 </template>
 
 <script setup lang="ts">
 const styles = ["visual", "auditory", "verbal", "mixed"];
 const { learningStyle } = useQuiz()
+const i18n = useI18n()
 </script>
 
 <style lang="scss">

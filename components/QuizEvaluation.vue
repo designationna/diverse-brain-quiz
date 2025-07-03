@@ -1,55 +1,54 @@
 <template>
-    <div class="results-container">
-        <div class="brain-celebration">🧠✨</div>
+  <div class="results-container">
+    <div class="brain-celebration">🧠✨</div>
 
-        <h1 class="results-title">Quiz abgeschlossen!</h1>
+    <h1 class="results-title">{{ $t('result.title') }}</h1>
 
-        <div class="score-display">
-            <div class="score-number">{{ rememberedCount }} / {{ selectedTerms.length }}</div>
-            <div class="score-text">Begriffe richtig erinnert</div>
-        </div>
-
-        <div class="stats-grid">
-            <div class="stat-item">
-                <div class="stat-number">{{ rememberedCount / selectedTerms.length * 100 }}%</div>
-                <div class="stat-label">Erfolgsrate</div>
-            </div>
-            <div class="stat-item">
-                <div class="stat-number">{{ rememberedCount }}</div>
-                <div class="stat-label">Erinnert</div>
-            </div>
-            <div class="stat-item">
-                <div class="stat-number">{{ missedCount }}</div>
-                <div class="stat-label">Verfehlt</div>
-            </div>
-        </div>
-
-        <div class="missed-section" v-if="missedCount > 0">
-            <div class="missed-title">
-                <span>😅</span>
-                Du hast diese Begriffe verpasst:
-            </div>
-            <div class="missed-items">
-                <span v-for="item in missedWords" class="missed-item">{{ item.name }}</span>
-            </div>
-        </div>
-
-        <div class="insight-box">
-            <div class="insight-title">💡 Lernytypen gibts so nicht!</div>
-            <div class="insight-text">
-                Deine Leistung hatte wahrscheinlich wenig mit deinem gewählten Lernstil zu tun.
-                Wissenschaftliche Studien zeigen, dass gemischte Lernmethoden für alle Menschen effektiver sind
-                als die Fokussierung auf einen einzigen "Stil". Das Gehirn ist vielseitiger als wir dachten! 🎯
-            </div>
-        </div>
-
-        <div class="action-buttons">
-            <button class="btn btn-primary" @click="restartQuiz">
-                🔄 Nochmal versuchen ({{ autoRedirect }})
-            </button>
-        </div>
+    <div class="score-display">
+      <div class="score-number">{{ rememberedCount }} / {{ selectedTerms.length }}</div>
+      <div class="score-text">{{ $t('result.correct') }}</div>
     </div>
+
+    <div class="stats-grid">
+      <div class="stat-item">
+        <div class="stat-number">{{ rememberedCount / selectedTerms.length * 100 }}%</div>
+        <div class="stat-label">{{ $t('result.successRate') }}</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">{{ rememberedCount }}</div>
+        <div class="stat-label">{{ $t('result.remembered') }}</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">{{ missedCount }}</div>
+        <div class="stat-label">{{ $t('result.missed') }}</div>
+      </div>
+    </div>
+
+    <div class="missed-section" v-if="missedCount > 0">
+      <div class="missed-title">
+        <span>😅</span>
+        {{ $t('result.missedTitle') }}
+      </div>
+      <div class="missed-items">
+        <span v-for="item in missedWords" class="missed-item">{{ item.name }}</span>
+      </div>
+    </div>
+
+    <div class="insight-box">
+      <div class="insight-title">💡 {{ $t('result.insightTitle') }}</div>
+      <div class="insight-text">
+        {{ $t('result.insightText') }}
+      </div>
+    </div>
+
+    <div class="action-buttons">
+      <button class="btn btn-primary" @click="restartQuiz">
+        🔄 {{ $t('result.retry') }} ({{ autoRedirect }})
+      </button>
+    </div>
+  </div>
 </template>
+
 
 <script setup lang="ts">
 const {guessed, selectedTerms, resetQuiz} = useQuiz()

@@ -1,14 +1,9 @@
-// https://nuxt.com/docs/api/configuration/nuxt-config
-import tailwindcss from "@tailwindcss/vite";
-
 export default defineNuxtConfig({
   compatibilityDate: "2025-05-15",
   devtools: { enabled: false },
   css: ["~/assets/style/main.scss"],
 
-  modules: [
-    '@nuxtjs/tailwindcss',
-  ],
+  modules: ['@nuxtjs/tailwindcss', '@nuxtjs/i18n'],
 
   app: {
     head: {
@@ -20,6 +15,19 @@ export default defineNuxtConfig({
         },
       ],
     },
+  },
+
+  i18n: {
+    strategy: 'no_prefix',
+    langDir: "../locales/",
+    bundle: {
+      optimizeTranslationDirective: false,
+    },
+    locales: [
+      { code: 'en', language: 'en-US', file: 'en.json' },
+      { code: 'de', language: 'de-DE', file: 'de.json' }
+    ],
+    defaultLocale: 'en',
   },
 
   vite: {

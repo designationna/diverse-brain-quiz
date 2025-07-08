@@ -1,15 +1,16 @@
 <template>
   <div class="term-container">
     <ClientOnly>
-      <div v-for="(term, index) in selectedTerms" :key="index">
-        <template v-if="currentTermIndex == index">
-          <img v-if="learningStyle === 'visual'" :src="term.img" />
+      <div v-for="(term, index) in selectedTerms" :key="term.id">
+        <template v-if="currentTermIndex === index">
+          <img v-if="learningStyle === 'visual'" :src="term.svg" alt="Begriff Bild" />
+          
           <div v-if="learningStyle === 'auditory'">
-            <!-- <span class="icon">🔊</span> -->
-            <audio :src="term.audio" autoplay loop controls />
+            <audio :src="term.audio[locale]" autoplay loop controls />
           </div>
+          
           <h1 v-if="learningStyle === 'verbal'">
-            {{ term.name }}
+            {{ term.names[locale]?.main || term.id }}
           </h1>
         </template>
       </div>
@@ -19,7 +20,9 @@
 
 <script setup lang="ts">
 const { learningStyle, currentTermIndex, selectedTerms } = useQuiz()
+const { locale } = useI18n()
 </script>
+
 
 <style scoped>
 .term-container {

@@ -1,54 +1,48 @@
-// composables/useQuiz.ts
 import { ref, computed, watch, onMounted } from 'vue'
+import { useTerms, type TermEntry } from '@/composables/useTerms'
 
-
-type LearningStyle = "visual" | "auditory" | "verbal" | "mixed" | null;
-
-type Term = {
-    name: string
-    img: string
-    audio: string
-}
+type LearningStyle = "visual" | "auditory" | "verbal" | "mixed" | null
 
 type QuizPhase =
-| 'pickLearningStyle'
-| 'showTutorial'
-| 'showQuiz'
-| 'recallTerms'
-| 'showEvaluation'
-
-const TERM_NAMES = ['mouse', 'beer', 'dog']
+  | 'pickLearningStyle'
+  | 'showTutorial'
+  | 'showQuiz'
+  | 'recallTerms'
+  | 'showEvaluation'
 
 const DISPLAY_TERM_COUNT = 3
-    
-const learningStyle = ref<LearningStyle>(null);
+
+const learningStyle = ref<LearningStyle>(null)
 const phase = ref<QuizPhase>('pickLearningStyle')
-const shuffledTerms = ref<Term[]>([])
-const selectedTerms = computed(() => shuffledTerms.value.slice(0, DISPLAY_TERM_COUNT))
+
+const terms = ref<TermEntry[]>([])
+const shuffledTerms = ref<TermEntry[]>([])
+
+const selectedTerms = computed(() =>
+  shuffledTerms.value.slice(0, DISPLAY_TERM_COUNT)
+)
 
 const guessed = ref<string[]>([])
 const currentTermIndex = ref(0)
 
-const missedItems = computed(() =>
-  selectedTerms.value.map(t => t.name).filter(name => !guessed.value.includes(name))
-)
+// const missedItems = computed(() =>
+//   selectedTerms.value
+//     .map(t => t.names[locale.value]?.main || t.id)
+//     .filter(name => !guessed.value.includes(name))
+// )
+const missedItems = computed(() => {return []})
 
 export function useQuiz() {
-    const {$i18n} = useNuxtApp()
-    const { locale } = $i18n
-    const TERM_POOL = computed(() => generateTerms(TERM_NAMES))
+  const { $i18n } = useNuxtApp()
+  const { locale } = $i18n
 
-    function generateTerms(names: string[]): Term[] {
-        return names.map(name => ({
-            name,
-            img: new URL(`/assets/terms/${name}/img.jpg`, import.meta.url).href,
-            audio: new URL(`/assets/terms/${name}/${locale.value}.ogg`, import.meta.url).href,
-        }))
-    }
+  async function initTerms() {
+    terms.value = await useTerms()
+  }
 
   function resetQuiz() {
     phase.value = 'pickLearningStyle'
-    shuffledTerms.value = TERM_POOL.value.sort(() => 0.5 - Math.random())
+    shuffledTerms.value = terms.value.sort(() => 0.5 - Math.random())
     guessed.value = []
     currentTermIndex.value = 0
     learningStyle.value = null
@@ -59,7 +53,7 @@ export function useQuiz() {
   }
 
   function showQuiz() {
-    shuffledTerms.value = TERM_POOL.value.sort(() => 0.5 - Math.random())
+    shuffledTerms.value = terms.value.sort(() => 0.5 - Math.random())
     phase.value = 'showQuiz'
     const interval = setInterval(() => {
       if (currentTermIndex.value >= selectedTerms.value.length - 1) {
@@ -77,37 +71,43 @@ export function useQuiz() {
 
   function showEvaluation() {
     try {
-        fetch("http://localhost:3001/api/scores", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            score: {
-              score: guessed.value.length,
-              mode: learningStyle.value,
-            },
-          }),
-        })
+      fetch("http://localhost:3001/api/scores", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          score: {
+            score: guessed.value.length,
+            mode: learningStyle.value,
+          },
+        }),
+      })
     } finally {
-        phase.value = 'showEvaluation'
+      phase.value = 'showEvaluation'
     }
   }
 
   function onGuess(event: KeyboardEvent) {
     const target = event.target as HTMLInputElement
     const guess = target.value.trim().toLowerCase()
-    const validNames = selectedTerms.value.map(t => t.name.toLowerCase())
 
-    if (validNames.includes(guess) && !guessed.value.includes(guess)) {
+    const validGuesses = selectedTerms.value.flatMap(term => {
+      const langNames = term.names[locale.value]
+      if (!langNames) return []
+      return [langNames.main, ...langNames.synonyms].map(n => n.toLowerCase())
+    })
+
+    if (validGuesses.includes(guess) && !guessed.value.includes(guess)) {
       guessed.value.push(guess)
       target.value = ""
     }
 
     if (guessed.value.length === selectedTerms.value.length) {
-        showEvaluation()
+      showEvaluation()
     }
   }
 
-  onMounted(() => {
+  onMounted(async () => {
+    await initTerms()
     watch(learningStyle, (val) => {
       if (val) {
         showTutorial()

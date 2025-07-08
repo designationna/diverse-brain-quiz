@@ -8,19 +8,19 @@
     <p class="subtitle">{{ $t('learning.pickSubtitle') }}</p>
 
     <div class="learning-styles">
-      <button class="style-button" @click="learningStyle = 'visual'">
+      <button class="style-button" @click="startQuiz('visual')">
         {{ $t('learning.visual') }}
       </button>
-      <button class="style-button" @click="learningStyle = 'auditory'">
+      <button class="style-button" @click="startQuiz('auditory')">
         {{ $t('learning.auditory') }}
       </button>
-      <button class="style-button" @click="learningStyle = 'verbal'">
+      <button class="style-button" @click="startQuiz('verbal')">
         {{ $t('learning.verbal') }}
       </button>
 
       <span class="separator"></span>
 
-      <div class="style-button mixed-mode" @click="learningStyle = 'mixed'">
+      <div class="style-button mixed-mode" @click="startQuiz('mixed')">
         {{ $t('learning.mixed') }}
       </div>
     </div>
@@ -36,8 +36,7 @@
 </template>
 
 <script setup lang="ts">
-const styles = ["visual", "auditory", "verbal", "mixed"];
-const { learningStyle } = useQuiz()
+const { startQuiz } = useQuiz()
 const i18n = useI18n()
 </script>
 

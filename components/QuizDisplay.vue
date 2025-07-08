@@ -3,7 +3,7 @@
     <ClientOnly>
       <div v-for="(term, index) in selectedTerms" :key="term.id">
         <template v-if="currentTermIndex === index">
-          <img v-if="learningStyle === 'visual'" :src="term.svg" alt="Begriff Bild" />
+          <div v-if="learningStyle === 'visual'" v-html="term.svg" />
           
           <div v-if="learningStyle === 'auditory'">
             <audio :src="term.audio[locale]" autoplay loop controls />
@@ -24,15 +24,10 @@ const { locale } = useI18n()
 </script>
 
 
-<style scoped>
+<style>
 .term-container {
-  background: rgba(255, 255, 255, 0.95);
-  backdrop-filter: blur(20px);
-  border-radius: 32px;
-  border: 1px solid rgba(255, 255, 255, 0.2);
   padding: 48px;
   text-align: center;
-  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.15);
   position: relative;
   animation: slideIn 0.6s ease-out;
 }
@@ -49,24 +44,18 @@ const { locale } = useI18n()
   }
 }
 
-img {
-  object-fit: cover;
-  border: 1px solid rgba(255, 255, 255, 0.2);
+svg {
+  object-fit: contain;
   border-radius: 32px;
   width: 80vw;
   height: 80vh;
-  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.15);
+  filter: drop-shadow(0px 1px 18px rgba(0, 0, 0, 1.7));
 }
 
 h1 {
   font-size: 5em;
   margin: 0 2em;
 }
-
-/* audio { */
-/* position: absolute; */
-/* opacity: 0; */
-/* } */
 
 .icon {
   font-size: 10em;

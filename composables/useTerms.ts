@@ -15,7 +15,7 @@ export interface TermEntry {
 }
 
 export const useTerms = async (): Promise<TermEntry[]> => {
-  const svgFiles = import.meta.glob('/assets/svg/*.svg', { as: 'url' })
+  const svgFiles = import.meta.glob('/assets/svg/*.svg', { as: 'raw' })
   const audioFiles = import.meta.glob('/assets/audio/*/*.mp3', { as: 'url' })
 
   // Alle SVG-Begriffe

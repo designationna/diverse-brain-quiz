@@ -22,19 +22,18 @@ const selectedTerms = computed(() =>
   shuffledTerms.value.slice(0, DISPLAY_TERM_COUNT)
 )
 
-const guessed = ref<string[]>([])
+const guessedTerms = ref<string[]>([])
 const currentTermIndex = ref(0)
-
-// const missedItems = computed(() =>
-//   selectedTerms.value
-//     .map(t => t.names[locale.value]?.main || t.id)
-//     .filter(name => !guessed.value.includes(name))
-// )
-const missedItems = computed(() => {return []})
 
 export function useQuiz() {
   const { $i18n } = useNuxtApp()
   const { locale } = $i18n
+
+  const missedTerms = computed(() =>
+    selectedTerms.value
+      .map(t => t.names[locale.value]?.main || t.id)
+      .filter(name => !guessedTerms.value.includes(name))
+  )
 
   async function initTerms() {
     terms.value = await useTerms()
@@ -43,7 +42,7 @@ export function useQuiz() {
   function resetQuiz() {
     phase.value = 'pickLearningStyle'
     shuffledTerms.value = terms.value.sort(() => 0.5 - Math.random())
-    guessed.value = []
+    guessedTerms.value = []
     currentTermIndex.value = 0
     learningStyle.value = null
   }
@@ -62,7 +61,7 @@ export function useQuiz() {
       } else {
         currentTermIndex.value++
       }
-    }, 2000)
+    }, 5000)
   }
 
   function recallTerms() {
@@ -76,7 +75,7 @@ export function useQuiz() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           score: {
-            score: guessed.value.length,
+            score: guessedTerms.value.length,
             mode: learningStyle.value,
           },
         }),
@@ -86,45 +85,57 @@ export function useQuiz() {
     }
   }
 
-  function onGuess(event: KeyboardEvent) {
+  // returns true if guess has already been accounted for
+  function onGuess(event: KeyboardEvent): boolean {
     const target = event.target as HTMLInputElement
     const guess = target.value.trim().toLowerCase()
 
-    const validGuesses = selectedTerms.value.flatMap(term => {
-      const langNames = term.names[locale.value]
-      if (!langNames) return []
-      return [langNames.main, ...langNames.synonyms].map(n => n.toLowerCase())
-    })
+    for (const term of selectedTerms.value) {
+      for (const lang of Object.keys(term.names)) {
+        const entry = term.names[lang]
+        const allValid = [entry.main, ...entry.synonyms].map(n => n.toLowerCase())
 
-    if (validGuesses.includes(guess) && !guessed.value.includes(guess)) {
-      guessed.value.push(guess)
-      target.value = ""
+        if (allValid.includes(guess)) {
+          const mainName = term.names[locale.value]?.main || term.id
+
+          // Verhindere Duplikate
+          if (!guessedTerms.value.includes(mainName)) {
+            guessedTerms.value.push(mainName)
+            target.value = ""
+          } else {
+            return true
+          }
+
+        }
+      }
     }
 
-    if (guessed.value.length === selectedTerms.value.length) {
-      showEvaluation()
+    if (guessedTerms.value.length === selectedTerms.value.length) {
+      setTimeout(showEvaluation, 1000)
     }
+
+    return false
   }
 
-  onMounted(async () => {
-    await initTerms()
-    watch(learningStyle, (val) => {
-      if (val) {
-        showTutorial()
-      }
-    })
-  })
+
+  function startQuiz(ls: LearningStyle) {
+    learningStyle.value = ls
+    showTutorial()
+  }
+
+  onMounted(initTerms)
 
   return {
     learningStyle,
     selectedTerms,
-    guessed,
+    guessedTerms,
     currentTermIndex,
-    missedItems,
+    missedTerms,
     onGuess,
     resetQuiz,
     showQuiz,
     showEvaluation,
+    startQuiz,
     phase
   }
 }

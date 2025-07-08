@@ -16,18 +16,19 @@
     "remembered": "Erinnert",
     "missed": "Verfehlt",
     "missedTitle": "Du hast diese Begriffe verpasst:",
-    "insightTitle": "💡 Lernytypen gibts so nicht!",
+    "insightTitle": "Lernytypen gibts so nicht!",
     "insightText": "Deine Leistung hatte wahrscheinlich wenig mit deinem gewählten Lernstil zu tun. Wissenschaftliche Studien zeigen, dass gemischte Lernmethoden für alle Menschen effektiver sind als die Fokussierung auf einen einzigen \"Stil\". Das Gehirn ist vielseitiger als wir dachten! 🎯",
     "retry": "Nochmal versuchen"
   },
 
   "recall": {
     "title": "Woran erinnerst du dich?",
-    "inputPlaceholder": "💡 Gib hier alle Begriffe ein, an die du dich erinnerst...",
+    "inputPlaceholder": "Gib hier alle Begriffe ein, an die du dich erinnerst...",
     "finish": "Quiz abschließen",
     "progress": "Quiz-Fortschritt",
     "guessed": "Geraten:",
-    "emptyState": "Beginne zu tippen, um deine Eingaben hier zu sehen..."
+    "emptyState": "Beginne zu tippen, um deine Eingaben hier zu sehen...",
+    "alreadyGuessed": "Diesen Begriff hast du schon erraten."
   },
 
   "tutorial": {

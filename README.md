@@ -7,7 +7,3 @@ Voices:
 
 Images:
 [OpenMoji](https://openmoji.org/library/)
-
-_Wichig: überall credit angeben und beim buch verarbeitung kennzeichnen_
-
-achtung: fire depratment / truck / engine?

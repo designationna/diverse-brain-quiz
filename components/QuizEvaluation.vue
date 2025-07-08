@@ -30,7 +30,7 @@
         {{ $t('result.missedTitle') }}
       </div>
       <div class="missed-items">
-        <span v-for="item in missedWords" class="missed-item">{{ item.name }}</span>
+        <span v-for="term in missedTerms" class="missed-item">{{ term }}</span>
       </div>
     </div>
 
@@ -51,11 +51,12 @@
 
 
 <script setup lang="ts">
-const {guessed, selectedTerms, resetQuiz} = useQuiz()
+const {guessedTerms, selectedTerms, missedTerms, resetQuiz} = useQuiz()
+const { locale } = useI18n()
 
-const rememberedCount = computed(() => guessed.value.length)
-const missedCount = computed(() => selectedTerms.value.length - guessed.value.length)
-const missedWords = computed(() => selectedTerms.value.filter((term) => !guessed.value.includes(term.name)));
+
+const rememberedCount = computed(() => guessedTerms.value.length)
+const missedCount = computed(() => missedTerms.value.length)
 
 const redirectTime = 30
 const autoRedirect = ref(30)

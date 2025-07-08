@@ -23,11 +23,12 @@
 
   "recall": {
     "title": "What did you remember?",
-    "inputPlaceholder": "💡 Type all the terms you remember here...",
+    "inputPlaceholder": "Type all the terms you remember here...",
     "finish": "Finish quiz",
     "progress": "Quiz progress",
     "guessed": "Guessed:",
-    "emptyState": "Start typing to see your inputs appear here..."
+    "emptyState": "Start typing to see your inputs appear here...",
+    "alreadyGuessed": "You have already guessed this term"
   },
 
   "tutorial": {

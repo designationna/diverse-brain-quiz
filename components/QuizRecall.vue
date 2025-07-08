@@ -13,6 +13,19 @@
           id="memoryInput"
           @keyup="keyUpHandler"
         ></textarea>
+        
+        <!-- Tooltip for duplicate guesses -->
+         <Transition name="tooltip">
+           <div 
+           v-if="showTooltip" 
+           class="duplicate-tooltip"
+           >
+           <div class="tooltip-content">
+             <span class="tooltip-icon">💡</span>
+             <span class="tooltip-text">{{ $t('recall.alreadyGuessed') }}</span>
+            </div>
+          </div>
+        </Transition>
       </div>
 
       <button class="style-button secondary" @click="finishQuiz">
@@ -34,12 +47,12 @@
       </h2>
 
       <div class="guessed-list" id="guessedList">
-        <div v-if="guessed.length === 0" class="empty-state">
+        <div v-if="guessedTerms.length === 0" class="empty-state">
           {{ $t('recall.emptyState') }}
         </div>
 
         <template v-else>
-          <div v-for="(guess, index) in guessed" class="guessed-item">
+          <div v-for="(guess, index) in guessedTerms" class="guessed-item">
             <div class="check-icon">✓</div>
             <span>{{ guess }}</span>
           </div>
@@ -49,15 +62,35 @@
   </div>
 </template>
 
-
 <script setup lang="ts">
+const { guessedTerms, selectedTerms, onGuess, showEvaluation } = useQuiz()
 
-const { guessed, selectedTerms, onGuess, showEvaluation } = useQuiz()
+const showTooltip = ref(false)
+
+let tooltipTimeout: NodeJS.Timeout | null = null
 
 function keyUpHandler(event: KeyboardEvent) {
-  onGuess(event)
+  const isDuplicate = onGuess(event)
+  
+  if (isDuplicate) {
+    showDuplicateTooltip(event)
+  }
+  
   const progress = document.querySelector('.progress-fill') as HTMLElement
-  progress?.style.setProperty('--progress', JSON.stringify(guessed.value.length / selectedTerms.value.length * 100) + '%')
+  progress?.style.setProperty('--progress', JSON.stringify(guessedTerms.value.length / selectedTerms.value.length * 100) + '%')
+}
+
+function showDuplicateTooltip(event: KeyboardEvent) {
+  
+  if (tooltipTimeout) {
+    clearTimeout(tooltipTimeout)
+  }
+  
+  showTooltip.value = true
+
+  tooltipTimeout = setTimeout(() => {
+    showTooltip.value = false
+  }, 2000)
 }
 
 function finishQuiz(event?: MouseEvent) {
@@ -103,12 +136,9 @@ function finishQuiz(event?: MouseEvent) {
 }
 
 @keyframes pulse {
-
-  0%,
-  100% {
+  0%, 100% {
     transform: scale(1);
   }
-
   50% {
     transform: scale(1.1);
   }
@@ -145,6 +175,52 @@ function finishQuiz(event?: MouseEvent) {
 .memory-input::placeholder {
   color: #a0aec0;
   font-style: italic;
+}
+
+.duplicate-tooltip {
+  left: 50%;
+  top: -4em;
+  transform: translateX(-50%);
+  position: fixed;
+  z-index: 1000;
+  pointer-events: none;
+}
+
+.tooltip-content {
+  background: linear-gradient(135deg, #fed7d7 0%, #feb2b2 100%);
+  border: 2px solid #fc8181;
+  border-radius: 12px;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 8px 25px rgba(252, 129, 129, 0.3);
+  font-size: 14px;
+  font-weight: 600;
+  color: #2d3748;
+  white-space: nowrap;
+  min-width: 200px;
+  justify-content: center;
+}
+
+.tooltip-icon {
+  font-size: 16px;
+}
+
+.tooltip-text {
+  font-weight: 600;
+}
+
+.tooltip-enter-active,
+.tooltip-leave-active {
+  transition: all 0.3s ease-in-out;
+  transform-origin: center;
+}
+
+.tooltip-enter-from,
+.tooltip-leave-to {
+  opacity: 0;
+  transform: scale(0.9) translateX(-50%);
 }
 
 .finish-button {
@@ -304,6 +380,12 @@ function finishQuiz(event?: MouseEvent) {
   .side-card {
     position: static;
   }
+  
+  .tooltip-content {
+    font-size: 12px;
+    padding: 10px 12px;
+    min-width: 150px;
+  }
 }
 
 /* Touch feedback */
@@ -321,7 +403,6 @@ function finishQuiz(event?: MouseEvent) {
     opacity: 0;
     transform: translateX(-20px);
   }
-
   to {
     opacity: 1;
     transform: translateX(0);

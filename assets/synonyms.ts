@@ -17,8 +17,8 @@ export const synonyms: SynonymMap = {
     en: { main: "Apple", synonyms: [] },
   },
   ball: {
-    de: { main: "Ball", synonyms: [] },
-    en: { main: "Ball", synonyms: [] },
+    de: { main: "Ball", synonyms: ["Fußball", "Fussball"] },
+    en: { main: "Ball", synonyms: ["football", "soccer", "soccer ball", "soccerball"] },
   },
   banana: {
     de: { main: "Banane", synonyms: [] },

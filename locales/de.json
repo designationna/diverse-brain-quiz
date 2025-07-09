@@ -16,8 +16,6 @@
     "remembered": "Erinnert",
     "missed": "Verfehlt",
     "missedTitle": "Du hast diese Begriffe verpasst:",
-    "insightTitle": "Lernytypen gibts so nicht!",
-    "insightText": "Deine Leistung hatte wahrscheinlich wenig mit deinem gewählten Lernstil zu tun. Wissenschaftliche Studien zeigen, dass gemischte Lernmethoden für alle Menschen effektiver sind als die Fokussierung auf einen einzigen \"Stil\". Das Gehirn ist vielseitiger als wir dachten! 🎯",
     "retry": "Nochmal versuchen"
   },
 
@@ -39,5 +37,7 @@
     "instructions": "Danach wirst du gebeten, dich an die Begriffe zu erinnern. Gib sie über die Tastatur ein. (Keine Sorge - Groß- und Kleinschreibung spielt keine Rolle.)",
     "back": "Zurück",
     "startQuiz": "Quiz Starten"
-  }
+  },
+
+  "now-playing": "Wird gerade abgespielt.."
 }

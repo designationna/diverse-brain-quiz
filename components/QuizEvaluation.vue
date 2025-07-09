@@ -34,13 +34,6 @@
       </div>
     </div>
 
-    <div class="insight-box">
-      <div class="insight-title">💡 {{ $t('result.insightTitle') }}</div>
-      <div class="insight-text">
-        {{ $t('result.insightText') }}
-      </div>
-    </div>
-
     <div class="action-buttons">
       <button class="btn btn-primary" @click="restartQuiz">
         🔄 {{ $t('result.retry') }} ({{ autoRedirect }})
@@ -58,8 +51,9 @@ const { locale } = useI18n()
 const rememberedCount = computed(() => guessedTerms.value.length)
 const missedCount = computed(() => missedTerms.value.length)
 
-const redirectTime = 30
-const autoRedirect = ref(30)
+const autoRedirect = ref(10)
+
+let interval: ReturnType<typeof setInterval> | undefined;
 
 
 function restartQuiz(event: MouseEvent) {
@@ -69,6 +63,9 @@ function restartQuiz(event: MouseEvent) {
     setTimeout(() => {
         button.style.transform = '';
         resetQuiz()
+        if (interval) {
+            clearInterval(interval)
+        }
     }, 150);
 }
 
@@ -87,13 +84,13 @@ onMounted(() => {
         }
     });
 
-    // const interval = setInterval(() => {
-    //     autoRedirect.value -= 1
-    //     if (autoRedirect.value <= 0) {
-    //         clearInterval(interval)
-    //         location.reload()
-    //     }
-    // }, 1000)
+    interval = setInterval(() => {
+        autoRedirect.value -= 1
+        if (autoRedirect.value <= 0) {
+            clearInterval(interval)
+            resetQuiz()
+        }
+    }, 1000)
 })
 
 function animateNumber(element: HTMLElement, start: number, end: number, suffix: string) {

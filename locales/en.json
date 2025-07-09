@@ -16,8 +16,6 @@
     "remembered": "Remembered",
     "missed": "Missed",
     "missedTitle": "You missed these terms:",
-    "insightTitle": "Learning styles aren't real!",
-    "insightText": "Your performance probably had little to do with the chosen learning style. Scientific studies show that mixed methods are more effective for everyone than focusing on a single 'style'. The brain is more versatile than we thought! 🎯",
     "retry": "Try again"
   },
 
@@ -39,5 +37,7 @@
     "instructions": "Afterwards, you will be asked to recall these terms. Enter them using your keyboard. (Don't worry – case doesn't matter.)",
     "back": "Back",
     "startQuiz": "Start Quiz"
-  }
+  },
+
+  "now-playing": "now playing.."
 }

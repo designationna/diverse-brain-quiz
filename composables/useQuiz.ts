@@ -1,16 +1,8 @@
 import { ref, computed, watch, onMounted } from 'vue'
-import { useTerms, type TermEntry } from '@/composables/useTerms'
+import { useTerms } from '@/composables/useTerms'
 
-type LearningStyle = "visual" | "auditory" | "verbal" | "mixed" | null
 
-type QuizPhase =
-  | 'pickLearningStyle'
-  | 'showTutorial'
-  | 'showQuiz'
-  | 'recallTerms'
-  | 'showEvaluation'
-
-const DISPLAY_TERM_COUNT = 3
+const DISPLAY_TERM_COUNT = 1
 
 const learningStyle = ref<LearningStyle>(null)
 const phase = ref<QuizPhase>('pickLearningStyle')
@@ -69,20 +61,23 @@ export function useQuiz() {
   }
 
   function showEvaluation() {
-    try {
-      fetch("http://localhost:3001/api/scores", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          score: {
-            score: guessedTerms.value.length,
-            mode: learningStyle.value,
-          },
-        }),
-      })
-    } finally {
-      phase.value = 'showEvaluation'
+    if (phase.value == 'showEvaluation') {
+      return
     }
+
+    const score = {
+      score: guessedTerms.value.length,
+      learningStyle: learningStyle.value,
+    }
+    
+    $fetch('/api/score', {
+      method: 'POST',
+      body: { score }
+    })
+
+    setTimeout(() => {
+      phase.value = 'showEvaluation'
+    }, 1000)
   }
 
   // returns true if guess has already been accounted for
@@ -111,7 +106,7 @@ export function useQuiz() {
     }
 
     if (guessedTerms.value.length === selectedTerms.value.length) {
-      setTimeout(showEvaluation, 1000)
+      showEvaluation()
     }
 
     return false

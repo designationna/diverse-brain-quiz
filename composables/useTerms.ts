@@ -1,19 +1,5 @@
 import { synonyms } from '@/assets/synonyms'
 
-export interface TermEntry {
-  id: string
-  names: {
-    [lang: string]: {
-      main: string
-      synonyms: string[]
-    }
-  }
-  svg: string
-  audio: {
-    [lang: string]: string
-  }
-}
-
 export const useTerms = async (): Promise<TermEntry[]> => {
   const svgFiles = import.meta.glob('/assets/svg/*.svg', { as: 'raw' })
   const audioFiles = import.meta.glob('/assets/audio/*/*.mp3', { as: 'url' })

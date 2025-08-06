@@ -1,12 +1,3 @@
-export interface SynonymMap {
-  [id: string]: {
-    [lang: string]: {
-      main: string // Hauptbegriff
-      synonyms: string[] // alternative Begriffe
-    }
-  }
-}
-
 export const synonyms: SynonymMap = {
   airplane: {
     de: { main: "Flugzeug", synonyms: ["Flieger"] },

@@ -105,20 +105,12 @@
 <script setup>
 import Chart from 'chart.js/auto';
 
-const scores = ref([]);
-import { io } from "socket.io-client";
-
-const socket = io("http://localhost:3001");
-
-socket.on("connect", () => {
-  //   console.log("Connected to Socket.IO server");
-});
-
-socket.on("new-scores", (newScores) => {
-  scores.value = newScores;
-});
+const scores = ref([])
 
 onMounted(() => {
+  setInterval(async () => {
+    scores.value = await $fetch('/api/score')
+  }, 2000)
   // Bar Chart for Learning Mode Success Rates
   const barCtx = document.getElementById('barChart').getContext('2d');
   new Chart(barCtx, {

@@ -100,11 +100,10 @@ function finishQuiz(event?: MouseEvent) {
 
     setTimeout(() => {
       button.style.transform = '';
-      showEvaluation()
     }, 150);
-  } else {
-    showEvaluation()
   }
+  
+  showEvaluation()
 }
 </script>
 

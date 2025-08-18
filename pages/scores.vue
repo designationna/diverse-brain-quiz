@@ -1,513 +1,293 @@
-<template>
-  <div class="bg-element"></div>
-  <div class="bg-element"></div>
-  <div class="bg-element"></div>
+<script setup lang="ts">
+import { onMounted, ref } from 'vue'
+import * as THREE from 'three'
+import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
+import { clone } from 'three/examples/jsm/utils/SkeletonUtils.js'
 
-  <div class="wrapper">
+const container = ref<HTMLElement | null>(null)
+const AMOUNT_CHARACTERS = 100
+const GAP = 8
+// ----------------- CONFIG -----------------
+const Padding = 10
+const cameraDistance = (Math.ceil(Math.sqrt(AMOUNT_CHARACTERS)) - 1) * GAP
 
-    <div class="stats-overview">
-      <div class="stat-card">
-        <div class="stat-icon">👥</div>
-        <div class="stat-number">2,847</div>
-        <div class="stat-label">Teilnehmende</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-icon">📈</div>
-        <div class="stat-number">67%</div>
-        <div class="stat-label">Ø Erfolgsrate</div>
-      </div>
-    </div>
+const CONFIG = {
+  camera: { fov: 60, near: 0.1, far: 1000, position: new THREE.Vector3(0, cameraDistance, cameraDistance) },
+  floor: { 
+    width: (Math.ceil(Math.sqrt(AMOUNT_CHARACTERS)) - 1) * GAP * 3, 
+    height: (Math.ceil(Math.sqrt(AMOUNT_CHARACTERS)) - 1) * GAP, 
+    color: 0xffffff 
+  },
+  light: { hemisphereIntensity: 1.2, directionalIntensity: 0.8, directionalPosition: new THREE.Vector3(10, 20, 10) },
+  characters: {
+  amount: AMOUNT_CHARACTERS,
+    maxSpeed: 0.25 + 0.004 * Math.sqrt(AMOUNT_CHARACTERS),
+    maxForce: 0.003 + 0.0002 * Math.sqrt(AMOUNT_CHARACTERS),
+    neighborRadius: 2.5,
+    separationWeight: 0.4,
+    alignmentWeight: 0.05,
+    cohesionWeight: 0.5,
+    arriveThreshold: 0.25,
+  },
+  phases: {
+    leftDelay: 500,
+    centerDelay: 2000,
+    rightDelay: 2000
+  }
+}
 
-    <div class="learning-modes-breakdown">
-      <div class="mode-card visual">
-        <div class="mode-icon">👁️</div>
-        <div class="mode-name">Visuell</div>
-        <div class="mode-score" style="color: #667eea;">62%</div>
-        <div class="progress-bar">
-          <div class="progress-fill" style="width: 62%;"></div>
-        </div>
-        <div class="mode-participants">734 Teilnehmer</div>
-      </div>
-      <div class="mode-card auditive">
-        <div class="mode-icon">🎧</div>
-        <div class="mode-name">Auditiv</div>
-        <div class="mode-score" style="color: #ed8936;">58%</div>
-        <div class="progress-bar">
-          <div class="progress-fill" style="width: 58%;"></div>
-        </div>
-        <div class="mode-participants">681 Teilnehmer</div>
-      </div>
-      <div class="mode-card verbal">
-        <div class="mode-icon">💬</div>
-        <div class="mode-name">Verbal</div>
-        <div class="mode-score" style="color: #48bb78;">64%</div>
-        <div class="progress-bar">
-          <div class="progress-fill" style="width: 64%;"></div>
-        </div>
-        <div class="mode-participants">703 Teilnehmer</div>
-      </div>
-      <div class="mode-card mixed">
-        <div class="mode-icon">🌟</div>
-        <div class="mode-name">Gemischt</div>
-        <div class="mode-score" style="color: #9f7aea;">84%</div>
-        <div class="progress-bar">
-          <div class="progress-fill" style="width: 84%;"></div>
-        </div>
-        <div class="mode-participants">729 Teilnehmer</div>
-      </div>
-    </div>
 
-    <div class="charts-section">
-      <div class="chart-container">
-        <h3 class="chart-title">Erfolgsrate nach Lernmodus</h3>
-        <canvas id="barChart"></canvas>
-      </div>
-    </div>
+// ----------------- TYPES -----------------
+interface Character {
+  mesh: THREE.Object3D
+  velocity: THREE.Vector3
+  target: THREE.Vector3
+  arrived: boolean
+  mixer: THREE.AnimationMixer
+  walk?: THREE.AnimationAction
+  idle?: THREE.AnimationAction
+  wave?: THREE.AnimationAction
+}
 
-    <div class="insights-section">
-      <h2 class="insights-title">
-        <span>💡</span>
-        Wissenschaftliche Erkenntnisse
-      </h2>
-      <div class="insight-grid">
-        <div class="insight-card success">
-          <div class="insight-icon">🎯</div>
-          <div class="insight-text">
-            <strong>Gemischte Lernmethoden sind überlegen:</strong> Mit 84% Erfolgsrate zeigen kombinierte Ansätze eine
-            deutlich höhere Effektivität als einzelne Lernstile.
-          </div>
-        </div>
-        <div class="insight-card warning">
-          <div class="insight-icon">⚠️</div>
-          <div class="insight-text">
-            <strong>Lernstil-Mythos bestätigt:</strong> Die Unterschiede zwischen einzelnen "Lernstilen" sind marginal
-            (±6%), was die wissenschaftliche Kritik stützt.
-          </div>
-        </div>
-        <div class="insight-card">
-          <div class="insight-icon">📊</div>
-          <div class="insight-text">
-            <strong>Statistische Signifikanz:</strong> Mit über 2.800 Teilnehmern zeigen die Daten eine klare Präferenz
-            für multimodale Lernansätze.
-          </div>
-        </div>
-        <div class="insight-card success">
-          <div class="insight-icon">🧠</div>
-          <div class="insight-text">
-            <strong>Neuroplastizität in Aktion:</strong> Das Gehirn profitiert von verschiedenen Eingabekanälen, was die
-            Gedächtnisbildung verstärkt.
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</template>
-<script setup>
-import Chart from 'chart.js/auto';
+// ----------------- STATE -----------------
+const mixers: THREE.AnimationMixer[] = []
+const characters: Character[] = []
 
-const scores = ref([])
+enum Phase {
+  LEFT = 'left',
+  CENTER = 'center',
+  RIGHT = 'right'
+}
+let currentPhase: Phase = Phase.LEFT
+const phaseOrder: Phase[] = [Phase.CENTER, Phase.RIGHT]
 
+// ----------------- HELPERS -----------------
+const seek = (current: THREE.Vector3, velocity: THREE.Vector3, target: THREE.Vector3): THREE.Vector3 => {
+  const desired = target.clone().sub(current)
+  const dist = desired.length()
+  if (dist < CONFIG.characters.arriveThreshold) return new THREE.Vector3()
+  desired.normalize().multiplyScalar(CONFIG.characters.maxSpeed)
+  return desired.sub(velocity).clampLength(0, CONFIG.characters.maxForce)
+}
+
+const checkAllArrived = () => characters.length && characters.every(c => c.arrived)
+
+const generatePositionsForPhase = (phase: Phase): THREE.Vector3[] => {
+  const width = CONFIG.floor.width / 3
+  const depth = CONFIG.floor.height
+  let xStart = 0
+
+  switch (phase) {
+    case Phase.LEFT: xStart = -CONFIG.floor.width / 2; break
+    case Phase.CENTER: xStart = -width / 2; break
+    case Phase.RIGHT: xStart = width / 2; break
+  }
+
+  const cols = Math.ceil(Math.sqrt(CONFIG.characters.amount))
+  const rows = Math.ceil(CONFIG.characters.amount / cols)
+
+  const positions: THREE.Vector3[] = []
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < cols; c++) {
+      if (positions.length >= CONFIG.characters.amount) break
+      const x = xStart + c * GAP
+      const z = -depth / 2 + r * GAP
+      positions.push(new THREE.Vector3(x, 0, z))
+    }
+  }
+
+  for (let i = positions.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1))
+    ;[positions[i], positions[j]] = [positions[j], positions[i]]
+  }
+
+  return positions
+}
+
+const assignPositionsToCharacters = (phase: Phase) => {
+  const positions = generatePositionsForPhase(phase)
+  characters.forEach((char, i) => {
+    char.target.copy(positions[i])
+    char.arrived = false
+    char.walk?.play()
+    char.idle?.stop()
+  })
+}
+
+const nextPhase = () => {
+  const nextIndex = (phaseOrder.indexOf(currentPhase) + 1) % phaseOrder.length
+  currentPhase = phaseOrder[nextIndex]
+  assignPositionsToCharacters(currentPhase)
+}
+
+// ----------------- SCENE & CHARACTERS -----------------
+const createScene = () => {
+  const scene = new THREE.Scene()
+  const camera = new THREE.PerspectiveCamera(
+    CONFIG.camera.fov,
+    container.value!.clientWidth / container.value!.clientHeight,
+    CONFIG.camera.near,
+    CONFIG.camera.far
+  )
+  camera.position.copy(CONFIG.camera.position)
+  camera.lookAt(0, 0, 0)
+
+  const renderer = new THREE.WebGLRenderer({ antialias: true , alpha: true})
+  renderer.setSize(container.value!.clientWidth, container.value!.clientHeight)
+  container.value!.appendChild(renderer.domElement)
+
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x444444, CONFIG.light.hemisphereIntensity))
+  const dirLight = new THREE.DirectionalLight(0xffffff, CONFIG.light.directionalIntensity)
+  dirLight.position.copy(CONFIG.light.directionalPosition)
+  scene.add(dirLight)
+
+  const floor = new THREE.Mesh(
+    new THREE.PlaneGeometry(CONFIG.floor.width + Padding, CONFIG.floor.height + Padding),
+    new THREE.MeshPhongMaterial({ color: CONFIG.floor.color })
+  )
+  floor.rotation.x = -Math.PI / 2
+  scene.add(floor)
+
+  return { scene, camera, renderer }
+}
+
+const createCharacter = (gltf: THREE.Group, animations: THREE.AnimationClip[], position: THREE.Vector3) => {
+  const cloneModel = clone(gltf)
+  cloneModel.position.copy(position)
+
+  const mixer = new THREE.AnimationMixer(cloneModel)
+  const walkClip = animations.find(a => a.name.toLowerCase().includes('run'))
+  const idleClip = animations.find(a => a.name.toLowerCase().includes('idle'))
+  const waveClip = animations.find(a => a.name.toLowerCase().includes('wave'))
+
+  const walk = walkClip ? mixer.clipAction(walkClip) : undefined
+  const idle = idleClip ? mixer.clipAction(idleClip) : undefined
+  const wave = waveClip ? mixer.clipAction(waveClip) : undefined
+  walk?.play()
+
+  mixers.push(mixer)
+
+  return { mesh: cloneModel, velocity: new THREE.Vector3(), target: cloneModel.position.clone(), arrived: false, mixer, walk, idle, wave } as Character
+}
+
+
+const updateCharacters = (camera: THREE.Camera) => {
+  const MIN_DIST = 0.8                         // minimale Distanz zwischen Characters
+  const COLLISION_FORCE = 0.05                 // Stärke der Kollisionsvermeidung
+
+  characters.forEach((char, i) => {
+    if (char.arrived) return
+
+    const separation = new THREE.Vector3()
+    const alignment = new THREE.Vector3()
+    const cohesion = new THREE.Vector3()
+    const collisionAvoid = new THREE.Vector3()
+    let neighborCount = 0
+
+    characters.forEach((other, j) => {
+      if (i === j) return
+      const offset = other.mesh.position.clone().sub(char.mesh.position)
+      const dist = offset.length()
+
+      if (dist < CONFIG.characters.neighborRadius) {
+        // Separation, Alignment, Cohesion
+        const sepStrength = Math.min(1 / (dist * dist), 1)
+        separation.add(offset.clone().multiplyScalar(-sepStrength))
+        alignment.add(other.velocity)
+        cohesion.add(other.mesh.position)
+        neighborCount++
+      }
+
+      // Collision-Avoidance: zukünftige Position prüfen
+      const futurePos = char.mesh.position.clone().add(char.velocity)
+      const otherFuture = other.mesh.position.clone().add(other.velocity)
+      const futureDist = futurePos.distanceTo(otherFuture)
+
+      if (futureDist < MIN_DIST && futureDist > 0) {
+        const avoidDir = futurePos.clone().sub(otherFuture).normalize()
+        collisionAvoid.add(avoidDir.multiplyScalar(COLLISION_FORCE / futureDist))
+      }
+    })
+
+    if (neighborCount > 0) {
+      alignment.divideScalar(neighborCount).normalize().multiplyScalar(CONFIG.characters.maxSpeed)
+      cohesion.divideScalar(neighborCount).sub(char.mesh.position).normalize().multiplyScalar(CONFIG.characters.maxSpeed)
+    }
+
+    const seekForce = seek(char.mesh.position, char.velocity, char.target)
+
+    // Gesamtkräfte berechnen
+    char.velocity.add(seekForce)
+    char.velocity.add(separation.multiplyScalar(CONFIG.characters.separationWeight))
+    char.velocity.add(alignment.multiplyScalar(CONFIG.characters.alignmentWeight))
+    char.velocity.add(cohesion.multiplyScalar(CONFIG.characters.cohesionWeight))
+    char.velocity.add(collisionAvoid)
+
+    char.velocity.clampLength(0, CONFIG.characters.maxSpeed)
+    char.mesh.position.add(char.velocity)
+
+    // Ziel erreicht?
+    if (char.mesh.position.distanceTo(char.target) < CONFIG.characters.arriveThreshold) {
+      char.arrived = true
+      char.velocity.set(0, 0, 0)
+      if (char.idle) {
+        char.idle.play()
+        char.walk?.stop()
+        setTimeout(() => { char.idle?.stop(); char.wave?.play() })
+      }
+      char.mesh.lookAt(camera.position.clone().setY(0))
+    } else if (char.velocity.lengthSq() > 0.0001) {
+      char.mesh.lookAt(char.mesh.position.clone().add(char.velocity))
+    }
+  })
+
+  if (checkAllArrived()) setTimeout(() => nextPhase(), 1000)
+}
+
+
+
+
+// ----------------- MOUNT -----------------
 onMounted(() => {
-  setInterval(async () => {
-    scores.value = await $fetch('/api/score')
-  }, 2000)
-  // Bar Chart for Learning Mode Success Rates
-  const barCtx = document.getElementById('barChart').getContext('2d');
-  new Chart(barCtx, {
-    type: 'bar',
-    data: {
-      labels: ['Visuell', 'Auditiv', 'Verbal', 'Gemischt'],
-      datasets: [{
-        label: 'Erfolgsrate (%)',
-        data: [62, 58, 64, 84],
-        backgroundColor: [
-          'rgba(102, 126, 234, 0.8)',
-          'rgba(237, 137, 54, 0.8)',
-          'rgba(72, 187, 120, 0.8)',
-          'rgba(159, 122, 234, 0.8)'
-        ],
-        borderColor: [
-          'rgba(102, 126, 234, 1)',
-          'rgba(237, 137, 54, 1)',
-          'rgba(72, 187, 120, 1)',
-          'rgba(159, 122, 234, 1)'
-        ],
-        borderWidth: 2,
-        borderRadius: 8,
-        borderSkipped: false,
-      }]
+  if (!container.value) return
+
+  const { scene, camera, renderer } = createScene()
+  const loader = new GLTFLoader()
+
+  loader.load(
+    '/models/character.glb',
+    gltf => {
+      const positions = generatePositionsForPhase(Phase.LEFT)
+      for (let i = 0; i < CONFIG.characters.amount; i++) {
+        const char = createCharacter(gltf.scene, gltf.animations, positions[i])
+        scene.add(char.mesh)
+        characters.push(char)
+      }
+      currentPhase = Phase.CENTER
+      assignPositionsToCharacters(currentPhase)
     },
-    options: {
-      responsive: true,
-      plugins: {
-        legend: {
-          display: false
-        }
-      },
-      scales: {
-        y: {
-          beginAtZero: true,
-          max: 100,
-          ticks: {
-            callback: function (value, index, values) {
-              return value + '%';
-            }
-          }
-        }
-      },
-      animation: {
-        delay: 500,
-        duration: 2000,
-        easing: 'easeOutBounce'
-      }
-    }
-  });
-  // Animate stat numbers
-  animateStatsNumbers();
-});
+    undefined,
+    err => console.error('Fehler beim Laden:', err)
+  )
 
-function animateStatsNumbers() {
-  const statNumbers = document.querySelectorAll('.stat-number');
-  statNumbers.forEach((stat, index) => {
-    setTimeout(() => {
-      const finalValue = stat.textContent;
-      if (finalValue.includes('%')) {
-        const num = parseInt(finalValue);
-        animateNumber(stat, 0, num, '%');
-      } else if (finalValue.includes(',')) {
-        const num = parseInt(finalValue.replace(',', ''));
-        animateNumberWithComma(stat, 0, num);
-      } else if (!isNaN(parseInt(finalValue))) {
-        const num = parseInt(finalValue);
-        animateNumber(stat, 0, num, '');
-      }
-    }, index * 200);
-  });
-}
+  const clock = new THREE.Clock()
+  const animate = () => {
+    requestAnimationFrame(animate)
+    const delta = clock.getDelta()
+    mixers.forEach(m => m.update(delta))
+    updateCharacters(camera)
+    renderer.render(scene, camera)
+  }
+  animate()
 
-function animateNumber(element, start, end, suffix) {
-  const duration = 2000;
-  const increment = (end - start) / (duration / 16);
-  let current = start;
-
-  const timer = setInterval(() => {
-    current += increment;
-    if (current >= end) {
-      current = end;
-      clearInterval(timer);
-    }
-    element.textContent = Math.floor(current) + suffix;
-  }, 16);
-}
-
-function animateNumberWithComma(element, start, end) {
-  const duration = 2000;
-  const increment = (end - start) / (duration / 16);
-  let current = start;
-
-  const timer = setInterval(() => {
-    current += increment;
-    if (current >= end) {
-      current = end;
-      clearInterval(timer);
-    }
-    const formatted = Math.floor(current).toLocaleString('de-DE');
-    element.textContent = formatted;
-  }, 16);
-}
+  window.addEventListener('resize', () => {
+    camera.aspect = container.value!.clientWidth / container.value!.clientHeight
+    camera.updateProjectionMatrix()
+    renderer.setSize(container.value!.clientWidth, container.value!.clientHeight)
+  })
+})
 </script>
-<style lang="css">
 
-.wrapper {
-  max-width: 1200px;
-  margin: 0 auto;
-  position: relative;
-  z-index: 1;
-  padding: 2em;
-}
-
-.header-section {
-  background: rgba(255, 255, 255, 0.95);
-  backdrop-filter: blur(20px);
-  border-radius: 32px;
-  padding: 48px;
-  text-align: center;
-  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.15);
-  margin-bottom: 32px;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  animation: slideIn 0.6s ease-out;
-}
-
-@keyframes slideIn {
-  from {
-    opacity: 0;
-    transform: translateY(30px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.stats-overview {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 24px;
-  margin: 32px 0;
-}
-
-.stat-card {
-  background: rgba(255, 255, 255, 0.95);
-  backdrop-filter: blur(20px);
-  border-radius: 24px;
-  padding: 32px;
-  text-align: center;
-  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  position: relative;
-  overflow: hidden;
-  animation: slideIn 0.8s ease-out;
-}
-
-.stat-card::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: -100%;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
-  animation: shimmer 3s ease-in-out infinite;
-}
-
-@keyframes shimmer {
-  0% {
-    left: -100%;
-  }
-
-  100% {
-    left: 100%;
-  }
-}
-
-.stat-icon {
-  font-size: 32px;
-  margin-bottom: 16px;
-}
-
-.stat-number {
-  font-size: 36px;
-  font-weight: 900;
-  margin-bottom: 8px;
-  color: #667eea;
-}
-
-.stat-label {
-  font-size: 16px;
-  color: #4a5568;
-  font-weight: 600;
-}
-
-.charts-section {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 32px;
-  margin: 32px 0;
-}
-
-.chart-container {
-  background: rgba(255, 255, 255, 0.95);
-  backdrop-filter: blur(20px);
-  border-radius: 24px;
-  padding: 32px;
-  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  animation: slideIn 1s ease-out;
-}
-
-.chart-title {
-  font-size: 22px;
-  font-weight: 700;
-  color: #2d3748;
-  margin-bottom: 24px;
-  text-align: center;
-}
-
-.insights-section {
-  background: rgba(255, 255, 255, 0.95);
-  backdrop-filter: blur(20px);
-  border-radius: 24px;
-  padding: 40px;
-  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  margin: 32px 0;
-  animation: slideIn 1.2s ease-out;
-}
-
-.insights-title {
-  font-size: 28px;
-  font-weight: 800;
-  color: #2d3748;
-  margin-bottom: 24px;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.insight-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 24px;
-}
-
-.insight-card {
-  background: linear-gradient(135deg, #e6fffa 0%, #b2f5ea 100%);
-  border: 2px solid #4fd1c7;
-  border-radius: 16px;
-  padding: 24px;
-  position: relative;
-}
-
-.insight-card.warning {
-  background: linear-gradient(135deg, #fed7d7 0%, #feb2b2 100%);
-  border-color: #fc8181;
-}
-
-.insight-card.success {
-  background: linear-gradient(135deg, #c6f6d5 0%, #9ae6b4 100%);
-  border-color: #48bb78;
-}
-
-.insight-icon {
-  font-size: 32px;
-  margin-bottom: 12px;
-}
-
-.insight-text {
-  font-size: 16px;
-  line-height: 1.6;
-  color: #2d3748;
-  font-weight: 500;
-}
-
-.learning-modes-breakdown {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 20px;
-  margin: 32px 0;
-}
-
-.mode-card {
-  background: rgba(255, 255, 255, 0.9);
-  border-radius: 20px;
-  padding: 24px;
-  text-align: center;
-  position: relative;
-  transition: all 0.3s ease;
-  cursor: pointer;
-}
-
-.mode-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
-}
-
-.mode-card.visual {
-  border-left: 6px solid #667eea;
-}
-
-.mode-card.auditive {
-  border-left: 6px solid #ed8936;
-}
-
-.mode-card.verbal {
-  border-left: 6px solid #48bb78;
-}
-
-.mode-card.mixed {
-  border-left: 6px solid #9f7aea;
-}
-
-.mode-icon {
-  font-size: 28px;
-  margin-bottom: 12px;
-}
-
-.mode-name {
-  font-size: 18px;
-  font-weight: 700;
-  margin-bottom: 8px;
-  color: #2d3748;
-}
-
-.mode-score {
-  font-size: 32px;
-  font-weight: 900;
-  margin-bottom: 4px;
-}
-
-.mode-participants {
-  font-size: 14px;
-  color: #718096;
-  font-weight: 500;
-}
-
-.progress-bar {
-  width: 100%;
-  height: 8px;
-  background: rgba(0, 0, 0, 0.1);
-  border-radius: 4px;
-  margin: 12px 0;
-  overflow: hidden;
-}
-
-.progress-fill {
-  height: 100%;
-  border-radius: 4px;
-  transition: width 2s ease-out;
-  animation: progressFill 2s ease-out;
-}
-
-@keyframes progressFill {
-  from {
-    width: 0%;
-  }
-}
-
-.visual .progress-fill {
-  background: linear-gradient(90deg, #667eea, #764ba2);
-}
-
-.auditive .progress-fill {
-  background: linear-gradient(90deg, #ed8936, #dd6b20);
-}
-
-.verbal .progress-fill {
-  background: linear-gradient(90deg, #48bb78, #38a169);
-}
-
-.mixed .progress-fill {
-  background: linear-gradient(90deg, #9f7aea, #805ad5);
-}
-
-@media (max-width: 768px) {
-  .charts-section {
-    grid-template-columns: 1fr;
-  }
-
-  .header-section,
-  .chart-container,
-  .insights-section {
-    padding: 24px;
-  }
-
-  .analysis-title {
-    font-size: 32px;
-  }
-
-  .learning-modes-breakdown {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-</style>
+<template>
+  <div ref="container" class="w-full h-[1080px]" />
+</template>

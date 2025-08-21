@@ -25,19 +25,32 @@ onMounted(() => {
         const char = characterManager.createCharacter(gltf.scene, gltf.animations, positions[i])
         scene.add(char.mesh)
       }
-      characterManager.currentPhase = Phase.CENTER
       characterManager.assignPositions(Phase.CENTER)
     },
     undefined,
     err => console.error('Fehler beim Laden:', err)
   )
 
+  let currentPhase = Phase.CENTER
+  const phases = [Phase.CENTER, Phase.RIGHT]
+
   const clock = new THREE.Clock()
   const animate = () => {
     requestAnimationFrame(animate)
     const delta = clock.getDelta()
     characterManager.mixers.forEach(m => m.update(delta))
-    characterManager.update(camera)
+    const allArrived = characterManager.update(camera, currentPhase)
+    if (allArrived && phases.indexOf(currentPhase) < phases.length - 1) {
+      setTimeout(() => {
+        const nextIndex = (phases.indexOf(currentPhase) + 1) % phases.length
+        currentPhase = phases[nextIndex]
+        characterManager.assignPositions(currentPhase)
+      }, 1000)
+    }
+
+    if (allArrived && phases.indexOf(currentPhase) == phases.length - 1 && voxelFloor.floorBuilding) {
+      voxelFloor.toggle()
+    }
     voxelFloor.animate(delta)
     renderer.render(scene, camera)
   }

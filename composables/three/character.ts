@@ -6,10 +6,7 @@ import { seek, generatePositionsForPhase, checkAllArrived, arrive } from '@/comp
 export class CharacterManager {
   characters: Character[] = []
   mixers: THREE.AnimationMixer[] = []
-  currentPhase: Phase = Phase.LEFT
-  phaseOrder: Phase[] = [Phase.CENTER, Phase.RIGHT]
   
-  // Hilfsvektoren für Wiederverwendung (verwendet in update)
   _desired = new THREE.Vector3()
   _targetDir = new THREE.Vector3()
 
@@ -21,12 +18,6 @@ export class CharacterManager {
       char.walk?.play()
       char.idle?.stop()
     })
-  }
-
-  nextPhase() {
-    const nextIndex = (this.phaseOrder.indexOf(this.currentPhase) + 1) % this.phaseOrder.length
-    this.currentPhase = this.phaseOrder[nextIndex]
-    this.assignPositions(this.currentPhase)
   }
 
   createCharacter(gltf: THREE.Group, animations: THREE.AnimationClip[], position: THREE.Vector3): Character {
@@ -45,12 +36,21 @@ export class CharacterManager {
 
     this.mixers.push(mixer)
 
-    const char: Character = { mesh: cloneModel, velocity: new THREE.Vector3(), target: cloneModel.position.clone(), arrived: false, mixer, walk, idle, wave }
+    const char: Character = { 
+      mesh: cloneModel, 
+      velocity: new THREE.Vector3(), 
+      target: cloneModel.position.clone(), 
+      arrived: false, 
+      mixer, 
+      walk, 
+      idle, 
+      wave 
+    }
     this.characters.push(char)
     return char
   }
 
-  update(camera: THREE.Camera) {
+  update(camera: THREE.Camera, phase: Phase) {
     this.characters.forEach((char) => {
       // Bewegung
       const force = seek(char, this._desired)
@@ -61,12 +61,11 @@ export class CharacterManager {
       if (char.mesh.position.distanceTo(char.target) < CONFIG.characters.arriveThreshold) {
         arrive(char)
       } else if (char.velocity.lengthSq() > 1e-4) {
-        // In Bewegungsrichtung ausrichten
         this._targetDir.copy(char.velocity).normalize().add(char.mesh.position)
         char.mesh.lookAt(this._targetDir)
       }
     })
 
-    if (checkAllArrived(this.characters)) setTimeout(() => this.nextPhase(), 1000)
+    return checkAllArrived(this.characters)
   }
 }

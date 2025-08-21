@@ -13,10 +13,14 @@ export class VoxelFloor {
   floorBuilding = true // true = build, false = vanish
 
   create(scene: THREE.Scene) {
-    const material = new THREE.MeshPhongMaterial({ color: 0xffffff })
     for (let x = 0; x < FLOOR_SIZE; x++) {
       for (let z = 0; z < FLOOR_SIZE; z++) {
         const geometry = new THREE.BoxGeometry(VOXEL_SIZE, 1, VOXEL_SIZE)
+        const material = new THREE.MeshPhongMaterial({
+          color: 0xffffff,
+          transparent: true,
+          opacity: this.floorBuilding ? 0 : 1, // start based on state
+        })
         const mesh = new THREE.Mesh(geometry, material)
 
         const targetX = (x - FLOOR_SIZE / 2) * VOXEL_SIZE
@@ -24,7 +28,7 @@ export class VoxelFloor {
         const targetY = -1
         this.voxelTargets.push(new THREE.Vector3(targetX, targetY, targetZ))
 
-        const startY = -15 + Math.random() * 5
+        const startY = -10 + Math.random() * 5
         const startX = targetX + (Math.random() - 0.5) * 2
         const startZ = targetZ + (Math.random() - 0.5) * 2
         this.voxelStart.push(new THREE.Vector3(startX, startY, startZ))
@@ -41,12 +45,10 @@ export class VoxelFloor {
   animate(delta: number) {
     this.elapsed += delta
     const speed = 2
-    const waveSpeed = 12.0
+    const waveSpeed = 18.0
 
     // global wave progress (0 → 1)
     let globalProgress = (this.elapsed * waveSpeed) / FLOOR_SIZE
-
-    // clamp between 0–1
     globalProgress = Math.min(globalProgress, 1)
 
     this.voxelMeshes.forEach((voxel, i) => {
@@ -61,6 +63,10 @@ export class VoxelFloor {
       if (passed) {
         const target = this.floorBuilding ? this.voxelTargets[i] : this.voxelStart[i]
         voxel.position.lerp(target, delta * speed)
+
+        const mat = voxel.material as THREE.MeshPhongMaterial
+        const targetOpacity = this.floorBuilding ? 1 : 0
+        mat.opacity = THREE.MathUtils.lerp(mat.opacity, targetOpacity, delta * speed)
       }
     })
   }
@@ -71,4 +77,3 @@ export class VoxelFloor {
     this.elapsed = 0 // restart wave
   }
 }
-

@@ -1,12 +1,38 @@
 import * as THREE from 'three'
 import { CONFIG, type Character, Phase, GAP } from '@/composables/three/config'
 
-export const seek = (current: THREE.Vector3, velocity: THREE.Vector3, target: THREE.Vector3): THREE.Vector3 => {
-  const desired = target.clone().sub(current)
-  const dist = desired.length()
-  if (dist < CONFIG.characters.arriveThreshold) return new THREE.Vector3()
-  desired.normalize().multiplyScalar(CONFIG.characters.maxSpeed)
-  return desired.sub(velocity).clampLength(0, CONFIG.characters.maxForce)
+export function seek(char: Character, _desired: THREE.Vector3): THREE.Vector3 {
+  const current = char.mesh.position
+  const velocity = char.velocity
+  const target = char.target
+  _desired.copy(target).sub(current)
+  const dist = _desired.length()
+
+  if (dist < CONFIG.characters.arriveThreshold) return _desired.set(0, 0, 0)
+
+  // Geschwindigkeit abhängig von Distanz reduzieren
+  let speed = CONFIG.characters.maxSpeed
+  const slowRadius = CONFIG.characters.arriveThreshold * 40
+  if (dist < slowRadius) {
+    speed *= dist / slowRadius
+  }
+
+  _desired.normalize().multiplyScalar(speed)
+  return _desired.sub(velocity).clampLength(0, CONFIG.characters.maxForce)
+}
+
+export const arrive = (char: Character) => {
+  char.arrived = true
+  char.velocity.set(0, 0, 0)
+
+  if (char.idle) {
+    char.idle.play()
+    char.walk?.stop()
+    setTimeout(() => {
+      char.idle?.stop()
+      char.wave?.play()
+    })
+  }
 }
 
 export const checkAllArrived = (characters: Character[]) => characters.length && characters.every(c => c.arrived)

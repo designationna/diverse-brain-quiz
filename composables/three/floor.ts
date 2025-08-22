@@ -1,8 +1,6 @@
 import * as THREE from 'three'
-import { GAP, AMOUNT_CHARACTERS } from '@/composables/three/config'
 
-const FLOOR_SIZE = Math.ceil(Math.sqrt(AMOUNT_CHARACTERS))
-const VOXEL_SIZE = GAP / 2
+const VOXEL_SIZE = 5
 
 export class VoxelFloor {
   voxelMeshes: THREE.Mesh[] = []
@@ -10,21 +8,51 @@ export class VoxelFloor {
   voxelTargets: THREE.Vector3[] = []
   voxelX: number[] = []
   elapsed = 0
-  floorBuilding = true // true = build, false = vanish
+  floorBuilding = true
+  scene!: THREE.Scene
+  camera!: THREE.PerspectiveCamera
+  renderer!: THREE.WebGLRenderer
+  FLOOR_SIZE_X = 0
+  FLOOR_SIZE_Z = 0
 
-  create(scene: THREE.Scene) {
-    for (let x = 0; x < FLOOR_SIZE; x++) {
-      for (let z = 0; z < FLOOR_SIZE; z++) {
+  constructor(scene: THREE.Scene, camera: THREE.PerspectiveCamera, renderer: THREE.WebGLRenderer) {
+    this.scene = scene
+    this.camera = camera
+    this.renderer = renderer
+    this.createFloor()
+    window.addEventListener('resize', () => this.onResize())
+  }
+
+  private computeWorldSize() {
+    const { width, height } = this.renderer.getSize(new THREE.Vector2())
+    const aspect = width / height
+    const distance = Math.abs(this.camera.position.y)
+    const worldHeight = 2 * Math.tan(THREE.MathUtils.degToRad(this.camera.fov / 2)) * distance
+    const worldWidth = worldHeight * aspect
+    return { worldWidth, worldHeight }
+  }
+
+  private createFloor() {
+    const { worldWidth, worldHeight } = this.computeWorldSize()
+
+    this.FLOOR_SIZE_X = Math.ceil(worldWidth / VOXEL_SIZE) + 2
+    this.FLOOR_SIZE_Z = Math.ceil(worldHeight / VOXEL_SIZE) + 2
+
+    const cameraX = this.camera.position.x
+    const cameraZ = this.camera.position.z
+
+    for (let x = 0; x < this.FLOOR_SIZE_X; x++) {
+      for (let z = 0; z < this.FLOOR_SIZE_Z; z++) {
         const geometry = new THREE.BoxGeometry(VOXEL_SIZE, 1, VOXEL_SIZE)
         const material = new THREE.MeshPhongMaterial({
           color: 0xffffff,
           transparent: true,
-          opacity: this.floorBuilding ? 0 : 1, // start based on state
+          opacity: this.floorBuilding ? 0 : 1,
         })
         const mesh = new THREE.Mesh(geometry, material)
 
-        const targetX = (x - FLOOR_SIZE / 2) * VOXEL_SIZE
-        const targetZ = (z - FLOOR_SIZE / 2) * VOXEL_SIZE
+        const targetX = cameraX + (x - this.FLOOR_SIZE_X / 2) * VOXEL_SIZE
+        const targetZ = cameraZ + (z - this.FLOOR_SIZE_Z / 2) * VOXEL_SIZE
         const targetY = -1
         this.voxelTargets.push(new THREE.Vector3(targetX, targetY, targetZ))
 
@@ -34,46 +62,65 @@ export class VoxelFloor {
         this.voxelStart.push(new THREE.Vector3(startX, startY, startZ))
 
         mesh.position.set(startX, startY, startZ)
-        scene.add(mesh)
+        this.scene.add(mesh)
         this.voxelMeshes.push(mesh)
-
         this.voxelX.push(x)
       }
     }
   }
 
-  animate(delta: number) {
-    this.elapsed += delta
-    const speed = 2
-    const waveSpeed = 18.0
+  private onResize() {
+    // Remove old meshes
+    this.voxelMeshes.forEach(m => this.scene.remove(m))
+    this.voxelMeshes = []
+    this.voxelStart = []
+    this.voxelTargets = []
+    this.voxelX = []
 
-    // global wave progress (0 → 1)
-    let globalProgress = (this.elapsed * waveSpeed) / FLOOR_SIZE
-    globalProgress = Math.min(globalProgress, 1)
-
-    this.voxelMeshes.forEach((voxel, i) => {
-      const xIndex = this.voxelX[i]
-      const threshold = xIndex / FLOOR_SIZE
-
-      // For vanish, invert the wave direction
-      const passed = this.floorBuilding
-        ? globalProgress >= threshold
-        : globalProgress >= 1 - threshold
-
-      if (passed) {
-        const target = this.floorBuilding ? this.voxelTargets[i] : this.voxelStart[i]
-        voxel.position.lerp(target, delta * speed)
-
-        const mat = voxel.material as THREE.MeshPhongMaterial
-        const targetOpacity = this.floorBuilding ? 1 : 0
-        mat.opacity = THREE.MathUtils.lerp(mat.opacity, targetOpacity, delta * speed)
-      }
-    })
+    this.createFloor()
+    this.elapsed = 0
   }
 
-  // Call this to switch direction
+  animate(delta: number) {
+  this.elapsed += delta
+  const speed = 5
+  const waveSpeed = 18.0
+
+  let globalProgress = (this.elapsed * waveSpeed) / this.FLOOR_SIZE_X
+  globalProgress = Math.min(globalProgress, 1)
+
+  this.voxelMeshes.forEach((voxel, i) => {
+    const xIndex = this.voxelX[i]
+    const threshold = xIndex / Math.max(...this.voxelX)
+
+    const passed = this.floorBuilding
+      ? globalProgress >= threshold
+      : globalProgress >= 1 - threshold
+
+    if (passed) {
+      const target = this.floorBuilding ? this.voxelTargets[i] : this.voxelStart[i]
+      voxel.position.lerp(target, delta * speed)
+
+      // Snap position if very close to target
+      if (voxel.position.distanceToSquared(target) < 0.01) {
+        voxel.position.copy(target)
+      }
+
+      const mat = voxel.material as THREE.MeshPhongMaterial
+      const targetOpacity = this.floorBuilding ? 1 : 0
+      mat.opacity = THREE.MathUtils.lerp(mat.opacity, targetOpacity, delta * speed)
+
+      // Snap opacity if very close
+      if (Math.abs(mat.opacity - targetOpacity) < 0.01) {
+        mat.opacity = targetOpacity
+      }
+    }
+  })
+}
+
+
   toggle() {
     this.floorBuilding = !this.floorBuilding
-    this.elapsed = 0 // restart wave
+    this.elapsed = 0
   }
 }

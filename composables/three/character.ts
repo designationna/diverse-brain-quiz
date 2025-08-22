@@ -10,8 +10,8 @@ export class CharacterManager {
   _desired = new THREE.Vector3()
   _targetDir = new THREE.Vector3()
 
-  assignPositions(phase: Phase) {
-    const positions = generatePositionsForPhase(phase)
+  assignPositions(phase: Phase, renderer: THREE.WebGLRenderer) {
+    const positions = generatePositionsForPhase(phase, renderer)
     this.characters.forEach((char, i) => {
       char.target.copy(positions[i])
       char.arrived = false
@@ -50,7 +50,7 @@ export class CharacterManager {
     return char
   }
 
-  update(camera: THREE.Camera, phase: Phase) {
+  update() {
     this.characters.forEach((char) => {
       // Bewegung
       const force = seek(char, this._desired)
@@ -58,7 +58,7 @@ export class CharacterManager {
       char.mesh.position.add(char.velocity)
 
       // Prüfen ob angekommen
-      if (char.mesh.position.distanceTo(char.target) < CONFIG.characters.arriveThreshold) {
+      if (char.mesh.position.distanceTo(char.target) == 0) {
         arrive(char)
       } else if (char.velocity.lengthSq() > 1e-4) {
         this._targetDir.copy(char.velocity).normalize().add(char.mesh.position)

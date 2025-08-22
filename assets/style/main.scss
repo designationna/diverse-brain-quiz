@@ -9,7 +9,9 @@ margin: 0;
 padding: 0;
 box-sizing: border-box;
 }
-
+html {
+  @apply h-full;
+}
 
   body {
     @apply bg-gradient-to-br from-indigoLight to-indigoDark max-h-screen overflow-hidden;

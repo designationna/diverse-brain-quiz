@@ -1,66 +1,62 @@
 import * as THREE from 'three'
-import { CONFIG, type Character, Phase, GAP } from '@/composables/three/config'
+import { CONFIG, type Character, Phase } from '@/composables/three/config'
 
 export function seek(char: Character, _desired: THREE.Vector3): THREE.Vector3 {
   const current = char.mesh.position
   const velocity = char.velocity
   const target = char.target
   _desired.copy(target).sub(current)
-  const dist = _desired.length()
-
-  if (dist < CONFIG.characters.arriveThreshold) return _desired.set(0, 0, 0)
 
   // Geschwindigkeit abhängig von Distanz reduzieren
   let speed = CONFIG.characters.maxSpeed
-  const slowRadius = CONFIG.characters.arriveThreshold * 40
-  if (dist < slowRadius) {
-    speed *= dist / slowRadius
-  }
 
   _desired.normalize().multiplyScalar(speed)
-  return _desired.sub(velocity).clampLength(0, CONFIG.characters.maxForce)
+  return _desired.sub(velocity)
 }
 
 export const arrive = (char: Character) => {
   char.arrived = true
   char.velocity.set(0, 0, 0)
-
-  if (char.idle) {
-    char.idle.play()
-    char.walk?.stop()
-    setTimeout(() => {
-      char.idle?.stop()
-      char.wave?.play()
-    })
-  }
 }
 
 export const checkAllArrived = (characters: Character[]) => characters.length && characters.every(c => c.arrived)
 
-export const generatePositionsForPhase = (phase: Phase): THREE.Vector3[] => {
-  const width = CONFIG.floor.width / 3
-  const depth = CONFIG.floor.height
-  let xStart = 0
-  switch (phase) {
-    case Phase.LEFT: xStart = -CONFIG.floor.width / 2; break
-    case Phase.CENTER: xStart = -width / 2; break
-    case Phase.RIGHT: xStart = width / 2; break
-  }
-
-  const cols = Math.ceil(Math.sqrt(CONFIG.characters.amount))
-  const rows = Math.ceil(CONFIG.characters.amount / cols)
+export const generatePositionsForPhase = (phase: Phase, renderer: THREE.WebGLRenderer): THREE.Vector3[] => {
   const positions: THREE.Vector3[] = []
 
-  for (let r = 0; r < rows; r++) {
-    for (let c = 0; c < cols; c++) {
-      if (positions.length >= CONFIG.characters.amount) break
-      const x = xStart + c * GAP
-      const z = -depth / 2 + r * GAP
-      positions.push(new THREE.Vector3(x, 0, z))
-    }
+  const camera = CONFIG.camera
+  const distance = Math.abs(camera.position.y)
+  const size = renderer.getSize(new THREE.Vector2())
+  const aspect = size.x / size.y
+
+  const worldHeight = 2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * distance
+  const worldWidth = worldHeight * aspect
+
+  const zTop = camera.position.z + worldHeight / 2
+  const zBottom = camera.position.z - worldHeight / 2
+
+  // Define offscreen band edges
+  const padding = 5 // units outside screen
+  const xStart = phase === Phase.LEFT
+    ? camera.position.x - worldWidth / 2 - padding
+    : camera.position.x + worldWidth / 2 + padding
+  const xEnd = phase === Phase.LEFT
+    ? xStart - 5 // extend band to the left
+    : xStart + 5 // extend band to the right
+
+  const numChars = CONFIG.characters.amount
+  const spread = Math.sqrt(Math.sqrt(CONFIG.characters.amount))
+
+  for (let i = 0; i < numChars; i++) {
+    // Evenly distribute across band
+    const t = numChars === 1 ? 0.5 : i / (numChars - 1) // normalized position
+    const x = THREE.MathUtils.lerp(xStart, xEnd * spread, t)
+
+    const z = zBottom + Math.random() * (zTop - zBottom)
+    positions.push(new THREE.Vector3(x, 0, z))
   }
 
-  // Shuffle positions
+  // Shuffle for chaotic walking order
   for (let i = positions.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1))
     ;[positions[i], positions[j]] = [positions[j], positions[i]]
@@ -68,3 +64,5 @@ export const generatePositionsForPhase = (phase: Phase): THREE.Vector3[] => {
 
   return positions
 }
+
+

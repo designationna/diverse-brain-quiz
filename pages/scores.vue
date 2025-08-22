@@ -8,47 +8,35 @@ import { VoxelFloor } from '@/composables/three/floor'
 import { generatePositionsForPhase } from '@/composables/three/helpers'
 
 const container = ref<HTMLElement | null>(null)
-const voxelFloor = new VoxelFloor()
 const characterManager = new CharacterManager()
 
 onMounted(() => {
   if (!container.value) return
 
   const { scene, camera, renderer } = createScene(container.value)
-  voxelFloor.create(scene)
+  const voxelFloor = new VoxelFloor(scene, camera, renderer)
 
   const loader = new GLTFLoader()
   loader.load('/models/character.glb',
     gltf => {
-      const positions = generatePositionsForPhase(Phase.LEFT)
+      const positions = generatePositionsForPhase(Phase.LEFT, renderer)
       for (let i = 0; i < CONFIG.characters.amount; i++) {
         const char = characterManager.createCharacter(gltf.scene, gltf.animations, positions[i])
         scene.add(char.mesh)
       }
-      characterManager.assignPositions(Phase.CENTER)
+      characterManager.assignPositions(Phase.RIGHT, renderer)
     },
     undefined,
     err => console.error('Fehler beim Laden:', err)
   )
-
-  let currentPhase = Phase.CENTER
-  const phases = [Phase.CENTER, Phase.RIGHT]
 
   const clock = new THREE.Clock()
   const animate = () => {
     requestAnimationFrame(animate)
     const delta = clock.getDelta()
     characterManager.mixers.forEach(m => m.update(delta))
-    const allArrived = characterManager.update(camera, currentPhase)
-    if (allArrived && phases.indexOf(currentPhase) < phases.length - 1) {
-      setTimeout(() => {
-        const nextIndex = (phases.indexOf(currentPhase) + 1) % phases.length
-        currentPhase = phases[nextIndex]
-        characterManager.assignPositions(currentPhase)
-      }, 1000)
-    }
-
-    if (allArrived && phases.indexOf(currentPhase) == phases.length - 1 && voxelFloor.floorBuilding) {
+    const allArrived = characterManager.update()
+    if (allArrived && voxelFloor.floorBuilding) {
       voxelFloor.toggle()
     }
     voxelFloor.animate(delta)
@@ -83,5 +71,5 @@ function createScene(container: HTMLElement) {
 </script>
 
 <template>
-  <div ref="container" class="w-full h-[1080px]" />
+  <div ref="container" class="w-full h-[1920px]" />
 </template>

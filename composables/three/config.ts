@@ -1,32 +1,20 @@
 import * as THREE from 'three'
 
-export const AMOUNT_CHARACTERS = 100
-export const GAP = 8
-export const cameraDistance = (Math.ceil(Math.sqrt(AMOUNT_CHARACTERS)) - 1) * GAP
+export const AMOUNT_CHARACTERS = 200
+export const cameraDistance = 100
 
 export const CONFIG = {
-  camera: { fov: 60, near: 0.1, far: 1000, position: new THREE.Vector3(0, cameraDistance, cameraDistance) },
+  camera: { fov: 60, near: 0.1, far: 1000, position: new THREE.Vector3(0, cameraDistance, 0) },
   floor: { 
-    width: (Math.ceil(Math.sqrt(AMOUNT_CHARACTERS)) - 1) * GAP * 3, 
-    height: (Math.ceil(Math.sqrt(AMOUNT_CHARACTERS)) - 1) * GAP, 
+    width: 20, 
+    height: 25, 
     color: 0xffffff 
   },
   light: { hemisphereIntensity: 1.2, directionalIntensity: 0.8, directionalPosition: new THREE.Vector3(10, 20, 10) },
   characters: {
     amount: AMOUNT_CHARACTERS,
-    maxSpeed: 0.25 + 0.004 * Math.sqrt(AMOUNT_CHARACTERS),
-    maxForce: 0.003 + 0.0002 * Math.sqrt(AMOUNT_CHARACTERS),
-    neighborRadius: 2.5,
-    separationWeight: 0.4,
-    alignmentWeight: 0.05,
-    cohesionWeight: 0.5,
-    arriveThreshold: 0.25,
+    maxSpeed: 0.5,
   },
-  phases: {
-    leftDelay: 500,
-    centerDelay: 2000,
-    rightDelay: 2000
-  }
 }
 
 export enum Phase {

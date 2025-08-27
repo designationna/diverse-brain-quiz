@@ -7,6 +7,7 @@ const DISPLAY_TERM_COUNT = 2
 const learningStyle = ref<LearningStyle>(null)
 const phase = ref<QuizPhase>('pickLearningStyle')
 
+let termsPromise: Promise<TermEntry[]> | null = null
 const terms = ref<TermEntry[]>([])
 const shuffledTerms = ref<TermEntry[]>([])
 
@@ -28,8 +29,21 @@ export function useQuiz() {
   )
 
   async function initTerms() {
-    terms.value = await useTerms()
+  if (terms.value.length > 0) {
+    return terms.value
   }
+
+  // avoids multiple loads of terms
+  if (!termsPromise) {
+    termsPromise = useTerms().then(result => {
+      terms.value = result
+      termsPromise = null
+      return result
+    })
+  }
+
+  return termsPromise
+}
 
   function resetQuiz() {
     phase.value = 'pickLearningStyle'

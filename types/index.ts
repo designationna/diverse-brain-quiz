@@ -38,4 +38,5 @@ declare global {
     | 'recallTerms'
     | 'showEvaluation'
 
+  type GuessValidity = "Valid" | "Duplicate" | "Invalid"
 }

@@ -2,7 +2,7 @@ import { ref, computed, watch, onMounted } from 'vue'
 import { useTerms } from '@/composables/useTerms'
 
 
-const DISPLAY_TERM_COUNT = 1
+const DISPLAY_TERM_COUNT = 2
 
 const learningStyle = ref<LearningStyle>(null)
 const phase = ref<QuizPhase>('pickLearningStyle')
@@ -81,10 +81,7 @@ export function useQuiz() {
   }
 
   // returns true if guess has already been accounted for
-  function onGuess(event: KeyboardEvent): boolean {
-    const target = event.target as HTMLInputElement
-    const guess = target.value.trim().toLowerCase()
-
+  function onGuess(guess: string): GuessValidity {
     for (const term of selectedTerms.value) {
       for (const lang of Object.keys(term.names)) {
         const entry = term.names[lang]
@@ -96,9 +93,9 @@ export function useQuiz() {
           // Verhindere Duplikate
           if (!guessedTerms.value.includes(mainName)) {
             guessedTerms.value.push(mainName)
-            target.value = ""
+            return 'Valid'
           } else {
-            return true
+            return 'Duplicate'
           }
 
         }
@@ -109,7 +106,7 @@ export function useQuiz() {
       showEvaluation()
     }
 
-    return false
+    return 'Invalid'
   }
 
 

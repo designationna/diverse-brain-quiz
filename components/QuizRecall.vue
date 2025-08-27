@@ -1,6 +1,6 @@
 <template>
   <div class="wrapper">
-    <Keyboard @onChange="(value: string) => keyboardString = value"/>
+    <Keyboard @onChange="keyUpHandler" ref="keyboard"/>
     <div class="container">
       <h1 class="question-title">
         <span class="brain-emoji">🧠</span>
@@ -69,22 +69,31 @@ const { guessedTerms, selectedTerms, onGuess, showEvaluation } = useQuiz()
 
 const showTooltip = ref(false)
 const keyboardString = ref('');
+const keyboard = useTemplateRef('keyboard')
 
 let tooltipTimeout: NodeJS.Timeout | null = null
 
-function keyUpHandler(event: KeyboardEvent) {
-  const isDuplicate = onGuess(event)
+function keyUpHandler(guess: string) {
+  const guessIs = onGuess(guess)
   
-  if (isDuplicate) {
-    showDuplicateTooltip(event)
+  switch (guessIs) {
+    case "Duplicate":
+      showDuplicateTooltip()
+      keyboardString.value = guess
+      break;
+    case "Valid":
+      keyboard.value?.reset()
+      break;
+    case "Invalid":
+      keyboardString.value = guess
+      break;
   }
   
   const progress = document.querySelector('.progress-fill') as HTMLElement
   progress?.style.setProperty('--progress', JSON.stringify(guessedTerms.value.length / selectedTerms.value.length * 100) + '%')
 }
 
-function showDuplicateTooltip(event: KeyboardEvent) {
-  
+function showDuplicateTooltip() {
   if (tooltipTimeout) {
     clearTimeout(tooltipTimeout)
   }
@@ -96,16 +105,7 @@ function showDuplicateTooltip(event: KeyboardEvent) {
   }, 2000)
 }
 
-function finishQuiz(event?: MouseEvent) {
-  if (event) {
-    const button = event?.target as HTMLElement
-    button.style.transform = 'scale(0.95)';
-
-    setTimeout(() => {
-      button.style.transform = '';
-    }, 150);
-  }
-  
+function finishQuiz() {  
   showEvaluation()
 }
 </script>

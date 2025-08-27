@@ -50,6 +50,10 @@ export default {
       this.keyboard.setOptions({
         layoutName: shiftToggle
       });
+    },
+    reset() {
+      this.keyboard.setInput('')
+      this.$emit("onChange", this.keyboard.getInput());
     }
   },
   watch: {

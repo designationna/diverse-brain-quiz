@@ -147,16 +147,6 @@ const { locale } = useI18n()
   text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
   position: relative;
   z-index: 1;
-  animation: textGlow 3s ease-in-out infinite;
-}
-
-@keyframes textGlow {
-  0%, 100% {
-    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
-  }
-  50% {
-    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3), 0 0 40px rgba(255, 255, 255, 0.3);
-  }
 }
 
 /* Responsive Design */
@@ -186,13 +176,7 @@ const { locale } = useI18n()
   font-weight: 300;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  animation: subtitleGlow 2s ease-in-out infinite;
   text-align: center;
-}
-
-@keyframes subtitleGlow {
-  0%, 100% { opacity: 0.7; }
-  50% { opacity: 1; }
 }
 
 </style>

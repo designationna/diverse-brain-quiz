@@ -1,5 +1,6 @@
 <template>
   <div class="wrapper">
+    <Keyboard @onChange="(value: string) => keyboardString = value"/>
     <div class="container">
       <h1 class="question-title">
         <span class="brain-emoji">🧠</span>
@@ -11,7 +12,7 @@
           :placeholder="$t('recall.inputPlaceholder')"
           class="memory-input"
           id="memoryInput"
-          @keyup="keyUpHandler"
+          :value="keyboardString"
         ></textarea>
         
         <!-- Tooltip for duplicate guesses -->
@@ -63,9 +64,11 @@
 </template>
 
 <script setup lang="ts">
+
 const { guessedTerms, selectedTerms, onGuess, showEvaluation } = useQuiz()
 
 const showTooltip = ref(false)
+const keyboardString = ref('');
 
 let tooltipTimeout: NodeJS.Timeout | null = null
 
@@ -238,11 +241,6 @@ function finishQuiz(event?: MouseEvent) {
   overflow: hidden;
 }
 
-.finish-button:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 12px 35px rgba(102, 126, 234, 0.4);
-}
-
 .finish-button:active {
   transform: translateY(0);
 }
@@ -256,10 +254,6 @@ function finishQuiz(event?: MouseEvent) {
   height: 100%;
   background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
   transition: left 0.5s;
-}
-
-.finish-button:hover::before {
-  left: 100%;
 }
 
 .sidebar-title {
@@ -293,11 +287,6 @@ function finishQuiz(event?: MouseEvent) {
   transition: all 0.2s ease;
   animation: slideIn 0.3s ease both;
   min-width: 13.5em;
-}
-
-.guessed-item:hover {
-  transform: translateX(4px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
 
 .guessed-item:last-child {
@@ -406,5 +395,13 @@ function finishQuiz(event?: MouseEvent) {
     opacity: 1;
     transform: translateX(0);
   }
+}
+
+.simple-keyboard {
+  position: absolute;
+  bottom: 5em;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 40em;
 }
 </style>

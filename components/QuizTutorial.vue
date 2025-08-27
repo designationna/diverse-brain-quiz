@@ -129,19 +129,6 @@ p {
     border: 2px solid #e2e8f0;
 }
 
-.btn:hover {
-    transform: translateY(-2px);
-}
-
-.btn-primary:hover {
-    box-shadow: 0 12px 35px rgba(102, 126, 234, 0.4);
-}
-
-.btn-secondary:hover {
-    background: rgba(255, 255, 255, 1);
-    border-color: #cbd5e0;
-}
-
 .btn:active {
     transform: translateY(0);
 }

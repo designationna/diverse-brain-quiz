@@ -70,5 +70,23 @@
       "score": 1,
       "learningStyle": "visual"
     }
+  },
+  {
+    "score": {
+      "score": 0,
+      "learningStyle": "mixed"
+    }
+  },
+  {
+    "score": {
+      "score": 1,
+      "learningStyle": "auditory"
+    }
+  },
+  {
+    "score": {
+      "score": 7,
+      "learningStyle": "visual"
+    }
   }
 ]

@@ -8,7 +8,9 @@ export function useStatistics(data: Ref<Score[]>) {
   const mostPopularLearningStyle = computed(() => {
     const counts: Record<string, number> = {};
     data.value.forEach((d) => {
-      counts[d.learningStyle] = (counts[d.learningStyle] || 0) + 1;
+      if (d.learningStyle !== 'mixed') {
+        counts[d.learningStyle] = (counts[d.learningStyle] || 0) + 1;
+      }
     });
 
     let maxStyle = "";

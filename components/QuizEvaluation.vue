@@ -51,7 +51,7 @@ const { locale } = $i18n
 const rememberedCount = computed(() => guessedTerms.value.length)
 const missedCount = computed(() => missedTerms.value.length)
 
-const autoRedirect = ref(10)
+const autoRedirect = ref(30)
 
 let interval: ReturnType<typeof setInterval> | undefined;
 

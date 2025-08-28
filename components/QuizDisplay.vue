@@ -60,7 +60,7 @@
 
 <script setup lang="ts">
 const { learningStyle, currentTermIndex, selectedTerms } = useQuiz()
-import Speaker from '@/assets/svg/speaker.svg?raw'
+import Speaker from '@/assets/icons/speaker.svg?raw'
 const { locale } = useI18n()
 </script>
 

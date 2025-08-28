@@ -1,128 +1,115 @@
 [
   {
-    "score": {
-      "score": 1,
-      "learningStyle": "visual"
-    }
+    "selectedTerms": [
+      "fish",
+      "bicycle"
+    ],
+    "guessedTerms": [
+      {
+        "guessedString": "bike",
+        "id": "bicycle",
+        "lang": "en",
+        "guessTime": -108
+      },
+      {
+        "guessedString": "fisch",
+        "id": "fish",
+        "lang": "de",
+        "guessTime": 43
+      }
+    ],
+    "learningStyle": "visual",
+    "beginTime": "2025-08-28T10:40:35.231Z",
+    "endTime": "2025-08-28T10:40:51.167Z",
+    "lang": "en"
   },
   {
-    "score": {
-      "score": 1,
-      "learningStyle": "visual"
-    }
+    "selectedTerms": [
+      "bus",
+      "door"
+    ],
+    "guessedTerms": [
+      {
+        "guessedString": "bus",
+        "id": "bus",
+        "lang": "de",
+        "guessTime": 3.493
+      },
+      {
+        "guessedString": "tür",
+        "id": "door",
+        "lang": "de",
+        "guessTime": 4.468
+      }
+    ],
+    "learningStyle": "auditory",
+    "beginTime": "2025-08-28T10:43:36.527Z",
+    "endTime": "2025-08-28T10:43:44.489Z",
+    "lang": "en"
   },
   {
-    "score": {
-      "score": 1,
-      "learningStyle": "visual"
-    }
+    "selectedTerms": [
+      "banana",
+      "tractor"
+    ],
+    "guessedTerms": [
+      {
+        "guessedString": "banane",
+        "id": "banana",
+        "lang": "de",
+        "guessTime": 6.412
+      }
+    ],
+    "learningStyle": "verbal",
+    "beginTime": "2025-08-28T10:45:18.124Z",
+    "endTime": "2025-08-28T10:45:26.654Z",
+    "lang": "en"
   },
   {
-    "score": {
-      "score": 1,
-      "learningStyle": "visual"
-    }
+    "selectedTerms": [
+      "bicycle",
+      "dog"
+    ],
+    "guessedTerms": [],
+    "learningStyle": "verbal",
+    "beginTime": "2025-08-28T10:47:23.561Z",
+    "endTime": "2025-08-28T10:47:24.451Z",
+    "lang": "en"
   },
   {
-    "score": {
-      "score": 1,
-      "learningStyle": "visual"
-    }
+    "selectedTerms": [
+      "heart",
+      "knife"
+    ],
+    "guessedTerms": [
+      {
+        "guessedString": "knife",
+        "id": "knife",
+        "lang": "en",
+        "guessTime": 4.378
+      }
+    ],
+    "learningStyle": "verbal",
+    "beginTime": "2025-08-28T10:47:55.219Z",
+    "endTime": "2025-08-28T10:48:01.364Z",
+    "lang": "de"
   },
   {
-    "score": {
-      "score": 1,
-      "learningStyle": "visual"
-    }
-  },
-  {
-    "score": {
-      "score": 1,
-      "learningStyle": "visual"
-    }
-  },
-  {
-    "score": {
-      "score": 1,
-      "learningStyle": "visual"
-    }
-  },
-  {
-    "score": {
-      "score": 1,
-      "learningStyle": "visual"
-    }
-  },
-  {
-    "score": {
-      "score": 1,
-      "learningStyle": "visual"
-    }
-  },
-  {
-    "score": {
-      "score": 1,
-      "learningStyle": "visual"
-    }
-  },
-  {
-    "score": {
-      "score": 1,
-      "learningStyle": "visual"
-    }
-  },
-  {
-    "score": {
-      "score": 0,
-      "learningStyle": "mixed"
-    }
-  },
-  {
-    "score": {
-      "score": 1,
-      "learningStyle": "auditory"
-    }
-  },
-  {
-    "score": {
-      "score": 7,
-      "learningStyle": "visual"
-    }
-  },
-  {
-    "score": {
-      "score": 1,
-      "learningStyle": "visual"
-    }
-  },
-  {
-    "score": {
-      "score": 1,
-      "learningStyle": "visual"
-    }
-  },
-  {
-    "score": {
-      "score": 1,
-      "learningStyle": "visual"
-    }
-  },
-  {
-    "score": {
-      "score": 1,
-      "learningStyle": "verbal"
-    }
-  },
-  {
-    "score": {
-      "score": 1,
-      "learningStyle": "visual"
-    }
-  },
-  {
-    "score": {
-      "score": 2,
-      "learningStyle": "auditory"
-    }
+    "selectedTerms": [
+      "ball",
+      "banana"
+    ],
+    "guessedTerms": [
+      {
+        "guessedString": "banane",
+        "id": "banana",
+        "lang": "de",
+        "guessTime": 6.5
+      }
+    ],
+    "learningStyle": "mixed",
+    "beginTime": "2025-08-28T15:58:34.074Z",
+    "endTime": "2025-08-28T15:58:42.643Z",
+    "lang": "de"
   }
 ]

@@ -7,3 +7,6 @@ Voices:
 
 Images:
 [OpenMoji](https://openmoji.org/library/)
+
+## build for prod
+```npx nuxi generate```

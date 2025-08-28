@@ -1,6 +1,19 @@
 <template>
   <div class="wrapper">
     <Keyboard @onChange="keyUpHandler" ref="keyboard"/>
+
+    <Transition name="tooltip">
+      <div 
+        v-if="showTimeoutWarning" 
+        class="duplicate-tooltip warning"
+        >
+        <div class="tooltip-content">
+          <span class="tooltip-icon">💡</span>
+          <span class="tooltip-text">{{ $t('recall.still-there') }}</span>
+        </div>
+      </div>
+    </Transition>
+
     <div class="container">
       <h1 class="question-title">
         <span class="brain-emoji">🧠</span>
@@ -67,7 +80,7 @@
 
 <script setup lang="ts">
 
-const { guessedTerms, selectedTerms, onGuess, showEvaluation } = useQuiz()
+const { guessedTerms, selectedTerms, onGuess, showEvaluation, resetQuiz } = useQuiz()
 
 const showTooltip = ref(false)
 const keyboardString = ref('');
@@ -115,6 +128,50 @@ function showDuplicateTooltip() {
 function finishQuiz() {  
   showEvaluation()
 }
+
+const TIME_TO_WARNING = 10_000
+const TIME_TO_ACTION = 20_000
+
+const warningTimer = ref<number | null>(null)
+const inactivityTimer = ref<number | null>(null)
+const interactionEvents = ["click", "touchstart", "mousemove", "keydown"]
+const showTimeoutWarning = ref(false)
+
+const showWarning = () => {
+  showTimeoutWarning.value = true
+}
+
+const resetInactivityTimer = () => {
+  showTimeoutWarning.value = false
+  if (warningTimer.value) clearTimeout(warningTimer.value)
+  if (inactivityTimer.value) clearTimeout(inactivityTimer.value)
+
+  warningTimer.value = window.setTimeout(showWarning, TIME_TO_WARNING)
+  inactivityTimer.value = window.setTimeout(() => {
+    resetQuiz()
+    removeListeners()
+  }, TIME_TO_ACTION)
+}
+
+const addListeners = () => {
+  interactionEvents.forEach(evt => window.addEventListener(evt, resetInactivityTimer))
+}
+
+const removeListeners = () => {
+  interactionEvents.forEach(evt => window.removeEventListener(evt, resetInactivityTimer))
+}
+
+onMounted(() => {
+  addListeners()
+  resetInactivityTimer()
+})
+
+onUnmounted(() => {
+  removeListeners()
+  if (warningTimer.value) clearTimeout(warningTimer.value)
+  if (inactivityTimer.value) clearTimeout(inactivityTimer.value)
+})
+
 </script>
 
 <style scoped>
@@ -194,6 +251,11 @@ function finishQuiz() {
   position: fixed;
   z-index: 1000;
   pointer-events: none;
+}
+
+.duplicate-tooltip.warning {
+  top: unset;
+  bottom: 16em;
 }
 
 .tooltip-content {

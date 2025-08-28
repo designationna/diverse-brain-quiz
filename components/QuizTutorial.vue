@@ -12,6 +12,11 @@
     <p>
       {{ $t('tutorial.instructions') }}
     </p>
+    <p>
+      {{ $t('tutorial.instructions2') }}
+      <template v-if="learningStyle === 'mixed'">{{ $t('tutorial.instructions-preferred') }}</template>
+      <template v-else>{{ $t('tutorial.instructions-mixed') }}</template>
+    </p>
 
     <div class="action-buttons">
       <button class="btn btn-secondary" @click="resetQuiz">
@@ -26,7 +31,7 @@
 
 
 <script setup lang="ts">
-const { showQuiz, resetQuiz } = useQuiz()
+const { showQuiz, resetQuiz, learningStyle } = useQuiz()
 
 </script>
 

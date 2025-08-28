@@ -26,15 +26,19 @@
     "progress": "Quiz progress",
     "guessed": "Guessed:",
     "emptyState": "Start typing to see your inputs appear here...",
-    "alreadyGuessed": "You have already guessed this term"
+    "alreadyGuessed": "You have already guessed this term",
+    "still-there": "Are you still there? Touch the screen to continue."
   },
 
   "tutorial": {
     "title": "Welcome to the Quiz",
-    "introPart1": "You will shortly see several",
-    "importantWord": "terms",
+    "introPart1": "You will shortly see ",
+    "importantWord": "10 terms",
     "introPart2": "displayed according to your selected learning style. Pay close attention.",
-    "instructions": "Afterwards, you will be asked to recall these terms. Enter them using your keyboard. (Don't worry – case doesn't matter.)",
+    "instructions": "Afterwards, you will be asked to recall these terms. Enter them using your keyboard. (Don't worry - case doesn't matter.)",
+    "instructions2": "Afterwards, play the quiz a second time, this time",
+    "instructions-mixed": "in mixed mode.",
+    "instructions-preferred": "in your prefered learning style.",
     "back": "Back",
     "startQuiz": "Start Quiz"
   },

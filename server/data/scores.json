@@ -111,5 +111,208 @@
     "beginTime": "2025-08-28T15:58:34.074Z",
     "endTime": "2025-08-28T15:58:42.643Z",
     "lang": "de"
+  },
+  {
+    "selectedTerms": [
+      "dog",
+      "banana",
+      "washing_machine",
+      "tree",
+      "clock",
+      "parrot",
+      "house",
+      "piano",
+      "apple",
+      "sun"
+    ],
+    "guessedTerms": [],
+    "learningStyle": "visual",
+    "beginTime": "2025-08-28T21:42:28.805Z",
+    "endTime": "2025-08-28T21:44:24.818Z",
+    "lang": "de"
+  },
+  {
+    "selectedTerms": [
+      "washing_machine",
+      "pig",
+      "banana",
+      "phone",
+      "tree",
+      "cat",
+      "butterfly",
+      "car",
+      "bus",
+      "piano"
+    ],
+    "guessedTerms": [],
+    "learningStyle": "mixed",
+    "beginTime": "2025-08-28T21:46:25.087Z",
+    "endTime": "2025-08-28T21:46:28.148Z",
+    "lang": "de"
+  },
+  {
+    "selectedTerms": [
+      "heart",
+      "key",
+      "airplane",
+      "bed",
+      "piano",
+      "moon",
+      "parrot",
+      "tractor",
+      "glasses",
+      "fish"
+    ],
+    "guessedTerms": [
+      {
+        "guessedString": "heart",
+        "id": "heart",
+        "lang": "en",
+        "guessTime": 3.885
+      },
+      {
+        "guessedString": "key",
+        "id": "key",
+        "lang": "en",
+        "guessTime": 2.69
+      },
+      {
+        "guessedString": "airplane",
+        "id": "airplane",
+        "lang": "en",
+        "guessTime": 2.859
+      },
+      {
+        "guessedString": "bed",
+        "id": "bed",
+        "lang": "en",
+        "guessTime": 0.624
+      },
+      {
+        "guessedString": "piano",
+        "id": "piano",
+        "lang": "de",
+        "guessTime": 1.29
+      },
+      {
+        "guessedString": "moon",
+        "id": "moon",
+        "lang": "en",
+        "guessTime": 2.018
+      },
+      {
+        "guessedString": "parrot",
+        "id": "parrot",
+        "lang": "en",
+        "guessTime": 3.416
+      },
+      {
+        "guessedString": "tractor",
+        "id": "tractor",
+        "lang": "en",
+        "guessTime": 3.004
+      },
+      {
+        "guessedString": "glasses",
+        "id": "glasses",
+        "lang": "en",
+        "guessTime": 2.832
+      },
+      {
+        "guessedString": "fish",
+        "id": "fish",
+        "lang": "en",
+        "guessTime": 1.219
+      }
+    ],
+    "learningStyle": "mixed",
+    "beginTime": "2025-08-28T21:48:53.965Z",
+    "endTime": "2025-08-28T21:49:17.805Z",
+    "lang": "de"
+  },
+  {
+    "selectedTerms": [
+      "pig"
+    ],
+    "guessedTerms": [
+      {
+        "guessedString": "schwein",
+        "id": "pig",
+        "lang": "de",
+        "guessTime": 5.18
+      }
+    ],
+    "learningStyle": "mixed",
+    "beginTime": "2025-08-28T23:04:12.080Z",
+    "endTime": "2025-08-28T23:04:17.260Z",
+    "lang": "de"
+  },
+  {
+    "selectedTerms": [
+      "washing_machine"
+    ],
+    "guessedTerms": [
+      {
+        "guessedString": "waschmaschine",
+        "id": "washing_machine",
+        "lang": "de",
+        "guessTime": 4.095
+      }
+    ],
+    "learningStyle": "mixed",
+    "beginTime": "2025-08-28T23:05:06.532Z",
+    "endTime": "2025-08-28T23:05:10.627Z",
+    "lang": "de"
+  },
+  {
+    "selectedTerms": [
+      "shoe"
+    ],
+    "guessedTerms": [
+      {
+        "guessedString": "schuh",
+        "id": "shoe",
+        "lang": "de",
+        "guessTime": 2.767
+      }
+    ],
+    "learningStyle": "mixed",
+    "beginTime": "2025-08-28T23:06:17.211Z",
+    "endTime": "2025-08-28T23:06:27.662Z",
+    "lang": "de"
+  },
+  {
+    "selectedTerms": [
+      "boat"
+    ],
+    "guessedTerms": [
+      {
+        "guessedString": "boot",
+        "id": "boat",
+        "lang": "de",
+        "guessTime": 2.335
+      }
+    ],
+    "learningStyle": "mixed",
+    "beginTime": "2025-08-28T23:07:01.941Z",
+    "endTime": "2025-08-28T23:07:11.645Z",
+    "lang": "de"
+  },
+  {
+    "selectedTerms": [
+      "door"
+    ],
+    "guessedTerms": [
+      {
+        "guessedString": "tür",
+        "id": "door",
+        "lang": "de",
+        "guessTime": 2.949
+      }
+    ],
+    "learningStyle": "mixed",
+    "beginTime": "2025-08-28T23:11:30.240Z",
+    "endTime": "2025-08-28T23:11:37.392Z",
+    "lang": "de"
   }
 ]

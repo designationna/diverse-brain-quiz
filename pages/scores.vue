@@ -492,7 +492,8 @@ const getStyleIcon = (style: string) => {
   background: linear-gradient(90deg, #4CAF50, #8BC34A);
   border-radius: 20px;
   animation: fillBar 2s ease-out;
-  transition: width 0.5s ease;
+  transition: transform 0.5s ease;
+  transform-origin: left;
 }
 
 .score-text {
@@ -751,14 +752,6 @@ const getStyleIcon = (style: string) => {
   overflow: hidden;
 }
 
-.time-progress {
-  height: 100%;
-  width: 75%;
-  background: linear-gradient(90deg, #FF6B6B, #FFE66D);
-  border-radius: 12px;
-  animation: progressSlide 2s ease-out;
-}
-
 /* Slide 6: Visitor Count */
 .visitor-icons {
   display: flex;
@@ -896,10 +889,10 @@ const getStyleIcon = (style: string) => {
 
 @keyframes fillBar {
   from {
-    width: 0%;
+    transform: scaleX(0);
   }
   to {
-    width: var(--final-width);
+    transform: scaleX(1);
   }
 }
 
@@ -912,15 +905,6 @@ const getStyleIcon = (style: string) => {
   }
   75% {
     transform: rotate(-6deg);
-  }
-}
-
-@keyframes progressSlide {
-  from {
-    width: 0%;
-  }
-  to {
-    width: 75%;
   }
 }
 

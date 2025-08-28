@@ -26,15 +26,19 @@
     "progress": "Quiz-Fortschritt",
     "guessed": "Geraten:",
     "emptyState": "Beginne zu tippen, um deine Eingaben hier zu sehen...",
-    "alreadyGuessed": "Diesen Begriff hast du schon erraten."
+    "alreadyGuessed": "Diesen Begriff hast du schon erraten.",
+    "still-there": "Bist du noch da? Berühre den Bildschirm um weiterzumachen."
   },
 
   "tutorial": {
     "title": "Willkommen zum Quiz",
-    "introPart1": "Dir werden gleich mehrere",
-    "importantWord": "Begriffe",
+    "introPart1": "Dir werden gleich ",
+    "importantWord": "10 Begriffe",
     "introPart2": "in deinem angegebenen Lerntyp angezeigt. Schau sie dir genau an.",
     "instructions": "Danach wirst du gebeten, dich an die Begriffe zu erinnern. Gib sie über die Tastatur ein. (Keine Sorge - Groß- und Kleinschreibung spielt keine Rolle.)",
+    "instructions2": "Spiele das Quiz danach ein zweites Mal, diesmal",
+    "instructions-mixed": "im gemischten Modus.",
+    "instructions-preferred": "mit deinem präferiertem Lern-Typ.",
     "back": "Zurück",
     "startQuiz": "Quiz Starten"
   },

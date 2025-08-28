@@ -1,7 +1,7 @@
 import { useTerms } from '@/composables/useTerms'
 
 
-const DISPLAY_TERM_COUNT = 2
+const DISPLAY_TERM_COUNT = 10
 
 const learningStyle = ref<LearningStyle>(null)
 const phase = ref<QuizPhase>('pickLearningStyle')

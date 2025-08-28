@@ -121,6 +121,7 @@ function finishQuiz() {
 .wrapper {
   max-width: 1000px;
   margin: 0 auto;
+  margin-bottom: 20vh;
   display: grid;
   grid-template-columns: 2fr 1fr;
   gap: 24px;
@@ -274,6 +275,10 @@ function finishQuiz() {
 }
 
 .guessed-list {
+  width: 20em;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 12px;
   background: linear-gradient(135deg, #e6fffa 0%, #b2f5ea 100%);
   border-radius: 16px;
   padding: 20px;
@@ -293,7 +298,6 @@ function finishQuiz() {
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
   transition: all 0.2s ease;
   animation: slideIn 0.3s ease both;
-  min-width: 13.5em;
 }
 
 .guessed-item:last-child {
@@ -406,9 +410,13 @@ function finishQuiz() {
 
 .simple-keyboard {
   position: absolute;
-  bottom: 5em;
+  bottom: 4em;
   left: 50%;
   transform: translateX(-50%);
   width: 40em;
+  transform-origin: left;
+  scale: 1.5;
+  padding: 0.8em;
+  border-radius: 20px;
 }
 </style>

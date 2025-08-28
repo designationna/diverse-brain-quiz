@@ -1,8 +1,8 @@
 <template>
   <div class="results-container">
-    <div class="brain-celebration">🧠✨</div>
+    <!-- <div class="brain-celebration">🧠✨</div> -->
 
-    <h1 class="results-title">{{ $t('result.title') }}</h1>
+    <h1 class="results-title">✨{{ $t('result.title') }}✨</h1>
 
     <div class="score-display">
       <div class="score-number">{{ rememberedCount }} / {{ selectedTerms.length }}</div>

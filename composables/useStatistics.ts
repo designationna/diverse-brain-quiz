@@ -1,5 +1,5 @@
 export function useStatistics(data: Ref<Score[]>) {
-  const currentSlide = ref(2);
+  const currentSlide = ref(0);
 
   // Besucheranzahl = Anzahl aller Einträge
   const visitorCount = computed(() => data.value.length);
@@ -68,9 +68,9 @@ export function useStatistics(data: Ref<Score[]>) {
 
   const startRotation = (delay = 10000) => {
     stopRotation();
-    // interval = setInterval(() => {
-      // currentSlide.value = (currentSlide.value + 1) % slides.value.length;
-    // }, delay);
+    interval = setInterval(() => {
+      currentSlide.value = (currentSlide.value + 1) % slides.value.length;
+    }, delay);
   };
 
   const stopRotation = () => {

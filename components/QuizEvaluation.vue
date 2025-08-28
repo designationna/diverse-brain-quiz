@@ -30,7 +30,7 @@
         {{ $t('result.missedTitle') }}
       </div>
       <div class="missed-items">
-        <span v-for="term in missedTerms" class="missed-item">{{ term }}</span>
+        <span v-for="term in missedTerms" class="missed-item">{{ term.names[locale].main }}</span>
       </div>
     </div>
 
@@ -45,8 +45,8 @@
 
 <script setup lang="ts">
 const {guessedTerms, selectedTerms, missedTerms, resetQuiz} = useQuiz()
-const { locale } = useI18n()
-
+const { $i18n } = useNuxtApp()
+const { locale } = $i18n
 
 const rememberedCount = computed(() => guessedTerms.value.length)
 const missedCount = computed(() => missedTerms.value.length)
@@ -54,7 +54,6 @@ const missedCount = computed(() => missedTerms.value.length)
 const autoRedirect = ref(10)
 
 let interval: ReturnType<typeof setInterval> | undefined;
-
 
 function restartQuiz(event: MouseEvent) {
     // Add button feedback

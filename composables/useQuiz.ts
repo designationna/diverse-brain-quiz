@@ -1,4 +1,3 @@
-import { ref, computed, watch, onMounted } from 'vue'
 import { useTerms } from '@/composables/useTerms'
 
 
@@ -15,17 +14,20 @@ const selectedTerms = computed(() =>
   shuffledTerms.value.slice(0, DISPLAY_TERM_COUNT)
 )
 
-const guessedTerms = ref<string[]>([])
+const guessedTerms = ref<TermEntryGuess[]>([])
 const currentTermIndex = ref(0)
+const beginTime = ref('') // begin of recall phase as iso string
+
+const guessTime = ref(new Date()) // resets after each guess
 
 export function useQuiz() {
   const { $i18n } = useNuxtApp()
   const { locale } = $i18n
 
   const missedTerms = computed(() =>
-    selectedTerms.value
-      .map(t => t.names[locale.value]?.main || t.id)
-      .filter(name => !guessedTerms.value.includes(name))
+    selectedTerms.value.filter(
+      term => !guessedTerms.value.some(guess => guess.id === term.id)
+    )
   )
 
   async function initTerms() {
@@ -51,6 +53,7 @@ export function useQuiz() {
     guessedTerms.value = []
     currentTermIndex.value = 0
     learningStyle.value = null
+    beginTime.value = ''
   }
 
   function showTutorial() {
@@ -72,21 +75,28 @@ export function useQuiz() {
 
   function recallTerms() {
     phase.value = 'recallTerms'
+    beginTime.value = getIsoTime()
+    guessTime.value = new Date()
+
   }
 
   function showEvaluation() {
-    if (phase.value == 'showEvaluation') {
+    if (phase.value == 'showEvaluation' || !learningStyle.value) {
       return
     }
 
-    const score = {
-      score: guessedTerms.value.length,
+    const score : Score = {
+      selectedTerms: selectedTerms.value.map(x => x.id),
+      guessedTerms: guessedTerms.value,
       learningStyle: learningStyle.value,
+      beginTime: beginTime.value,
+      endTime: getIsoTime(),
+      lang: locale.value
     }
     
     $fetch('/api/score', {
       method: 'POST',
-      body: { score }
+      body: score
     })
 
     setTimeout(() => {
@@ -102,13 +112,18 @@ export function useQuiz() {
         const allValid = [entry.main, ...entry.synonyms].map(n => n.toLowerCase())
 
         if (allValid.includes(guess)) {
-          const mainName = term.names[locale.value]?.main || term.id
-
           // Verhindere Duplikate
-          if (!guessedTerms.value.includes(mainName)) {
-            guessedTerms.value.push(mainName)
+          if (!guessedTerms.value.some(x => x.id == term.id)) {
+            guessedTerms.value.push({
+              guessedString: guess,
+              id: term.id,
+              lang: lang,
+              guessTime: (new Date().getTime() - guessTime.value?.getTime()) / 1000
+            })
+            guessTime.value = new Date()
             return 'Valid'
           } else {
+            guessTime.value = new Date()
             return 'Duplicate'
           }
 
@@ -127,6 +142,10 @@ export function useQuiz() {
   function startQuiz(ls: LearningStyle) {
     learningStyle.value = ls
     showTutorial()
+  }
+
+  function getIsoTime(): string {
+    return new Date().toISOString();
   }
 
   onMounted(initTerms)

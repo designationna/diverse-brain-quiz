@@ -2,8 +2,12 @@ export { };
 
 declare global {
   interface Score {
-    learningStyle: LearningStyle
-    score: number
+    selectedTerms: TermEntry['id'][];
+    guessedTerms: TermEntryGuess[];
+    learningStyle: string;
+    beginTime: string;
+    endTime: string;
+    lang: string
   }
 
   interface SynonymMap {
@@ -27,6 +31,13 @@ declare global {
     audio: {
       [lang: string]: string
     }
+  }
+
+  interface TermEntryGuess {
+    lang: string
+    id: TermEntry['id']
+    guessedString: string
+    guessTime: number
   }
 
   type LearningStyle = "visual" | "auditory" | "verbal" | "mixed" | null

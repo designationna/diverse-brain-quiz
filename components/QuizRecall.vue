@@ -55,7 +55,7 @@
         <template v-else>
           <div v-for="(guess, index) in guessedTerms" class="guessed-item">
             <div class="check-icon">✓</div>
-            <span>{{ guess }}</span>
+            <span>{{ guess.guessedString }}</span>
           </div>
         </template>
       </div>

@@ -13,6 +13,8 @@
           class="memory-input"
           id="memoryInput"
           :value="keyboardString"
+          @keyup="handler"
+          ref="textarea"
         ></textarea>
         
         <!-- Tooltip for duplicate guesses -->
@@ -70,6 +72,11 @@ const { guessedTerms, selectedTerms, onGuess, showEvaluation } = useQuiz()
 const showTooltip = ref(false)
 const keyboardString = ref('');
 const keyboard = useTemplateRef('keyboard')
+const textarea = useTemplateRef('textarea')
+
+const handler = () => {
+  keyboard.value?.setInput(textarea.value?.value || '')
+}
 
 let tooltipTimeout: NodeJS.Timeout | null = null
 

@@ -2,7 +2,7 @@
   <div :class="keyboardClass"></div>
 </template>
 
-<script>
+<script lang="ts">
 import Keyboard from "simple-keyboard";
 import "simple-keyboard/build/css/index.css";
 
@@ -52,7 +52,11 @@ export default {
       });
     },
     reset() {
-      this.keyboard.setInput('')
+      this.keyboard.clearInput()
+      this.$emit("onChange", this.keyboard.getInput());
+    },
+    setInput(input: string) {
+      this.keyboard.setInput(input)
       this.$emit("onChange", this.keyboard.getInput());
     }
   },

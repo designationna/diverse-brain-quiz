@@ -30,6 +30,7 @@ export default {
             ' q w e r t y u i o p ü {bksp}',
             ' a s d f g h j k l ö ä',
             ' z x c v b n m  ',
+            '{space}'
         ]
     }
 

@@ -178,7 +178,7 @@ onUnmounted(() => {
 .wrapper {
   max-width: 1000px;
   margin: 0 auto;
-  margin-bottom: 20vh;
+  margin-bottom: 24vh;
   display: grid;
   grid-template-columns: 2fr 1fr;
   gap: 24px;
@@ -255,7 +255,7 @@ onUnmounted(() => {
 
 .duplicate-tooltip.warning {
   top: unset;
-  bottom: 16em;
+  bottom: 18em;
 }
 
 .tooltip-content {

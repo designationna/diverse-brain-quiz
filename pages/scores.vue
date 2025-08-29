@@ -62,7 +62,7 @@
                 <div class="score-bar-container">
                   <div 
                     class="score-bar" 
-                    :style="{ width: 'var(--final-width)' }"
+                    :style="{ '--final-width': (score * 100) + '%', width: 'var(--final-width)' }"
                     ></div>
                   <div class="score-text">{{ Math.round(score * 100) }}%</div>
                 </div>
@@ -79,7 +79,7 @@
             <h2 class="slide-title">{{ $t('slides.myth.title') }}</h2>
             
             <div class="myth-header">
-              <h3>🚨 {{ $t('slides.myth.header') }} 🚨</h3>
+              <h3>🚨 <span>{{ $t('slides.myth.header') }}</span> 🚨</h3>
             </div>
             <div class="myth-content">
               
@@ -540,6 +540,8 @@ const getStyleIcon = (style: string) => {
   font-weight: 700;
   color: #FF6B6B;
   margin: 0;
+  display: flex;
+  align-items: center;
 }
 
 .explanation-grid {

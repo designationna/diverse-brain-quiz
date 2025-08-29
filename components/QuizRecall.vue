@@ -129,8 +129,8 @@ function finishQuiz() {
   showEvaluation()
 }
 
-const TIME_TO_WARNING = 10_000
-const TIME_TO_ACTION = 20_000
+const TIME_TO_WARNING = 30_000
+const TIME_TO_ACTION = 60_000
 
 const warningTimer = ref<number | null>(null)
 const inactivityTimer = ref<number | null>(null)

@@ -1,4 +1,5 @@
 export function useStatistics(data: Ref<Score[]>) {
+  const { $i18n } = useNuxtApp()
   const currentSlide = ref(0);
 
   // Besucheranzahl = Anzahl aller Einträge
@@ -68,9 +69,17 @@ export function useStatistics(data: Ref<Score[]>) {
   // Rotation Mechanismus
   let interval: NodeJS.Timeout | null = null;
 
-  const startRotation = (delay = 10000) => {
+  const startRotation = (delay = 20000) => {
     stopRotation();
+    
     interval = setInterval(() => {
+      $i18n.setLocale('de')
+
+      setTimeout(() => {
+          $i18n.setLocale('en')
+      }, delay / 2);
+      
+      // Zur nächsten Slide wechseln
       currentSlide.value = (currentSlide.value + 1) % slides.value.length;
     }, delay);
   };

@@ -22,32 +22,31 @@
                     <div v-html="DiverseBrainLogo"/>
                 </div>
             </div>
-            <h1 class="main-title">Interactive Exhibition</h1>
+            <h1 class="main-title">{{ $t('exhibition.interactive') }}</h1>
           </div>
 
           <!-- Slide 2: Beliebtester Lernstil -->
           <div v-if="currentSlide === 1" class="slide-content popular-style">
-            <h2 class="slide-title">🏆 Beliebtester Lernstil</h2>
+            <h2 class="slide-title">🏆 {{ $t('slides.popularStyle.title') }}</h2>
             <div class="winner-display">
               <div class="trophy-icon">🥇</div>
-              <div class="winner-text">{{ slides[1]?.value || 'Lädt...' }}</div>
-              <div class="winner-subtitle">führt momentan</div>
+              <div class="winner-text">{{ slides[1]?.value || $t('common.loading') }}</div>
+              <div class="winner-subtitle">{{ $t('slides.popularStyle.leading') }}</div>
             </div>
             <div class="pulse-ring"></div>
             
             <div class="stats-context">
               <p class="context-text">
-                Welcher Lernstil wird am häufigsten gewählt? 
-                Die Echtzeitauswertung zeigt die aktuellen Präferenzen!
+                {{ $t('slides.popularStyle.description') }}
               </p>
             </div>
           </div>
 
           <!-- Slide 3: Durchschnitts-Score -->
           <div v-if="currentSlide === 2" class="slide-content score-breakdown">
-            <h2 class="slide-title">📊 Durchschnitts-Score pro Lernstil</h2>
+            <h2 class="slide-title">📊 {{ $t('slides.averageScore.title') }}</h2>
             <div class="score-intro">
-              <p>Wie erfolgreich sind die verschiedenen Lernstrategien beim Begriffe-Recall?</p>
+              <p>{{ $t('slides.averageScore.description') }}</p>
             </div>
             
             <div class="score-table">
@@ -63,7 +62,7 @@
                 <div class="score-bar-container">
                   <div 
                     class="score-bar" 
-                    :style="{ '--final-width': (score * 100) + '%', width: 'var(--final-width)' }"
+                    :style="{ width: 'var(--final-width)' }"
                     ></div>
                   <div class="score-text">{{ Math.round(score * 100) }}%</div>
                 </div>
@@ -71,16 +70,16 @@
             </div>
             
             <div class="score-explanation">
-              <p>Durchschnittlicher Anteil korrekt erinnerter Begriffe pro Lernstil</p>
+              <p>{{ $t('slides.averageScore.explanation') }}</p>
             </div>
           </div>
 
           <!-- Slide 4: Description - Lerntypen Mythos -->
           <div v-if="currentSlide === 3" class="slide-content myth-explanation">
-            <h2 class="slide-title">Der Lerntypen-Mythos</h2>
+            <h2 class="slide-title">{{ $t('slides.myth.title') }}</h2>
             
             <div class="myth-header">
-              <h3>🚨 Es gibt keine universellen Lerntypen! 🚨</h3>
+              <h3>🚨 {{ $t('slides.myth.header') }} 🚨</h3>
             </div>
             <div class="myth-content">
               
@@ -88,88 +87,88 @@
                 <div class="explanation-item">
                   <div class="explanation-icon">🎵</div>
                   <div class="explanation-text">
-                    <strong>Beispiel:</strong> Wer gut durch Hören lernt, kann damit vielleicht besser Musik lernen...
+                    <strong>{{ $t('slides.myth.example.label') }}:</strong> {{ $t('slides.myth.example.text') }}
                   </div>
                 </div>
                 
                 <div class="explanation-item">
                   <div class="explanation-icon">🌍</div>
                   <div class="explanation-text">
-                    <strong>Aber:</strong> ...das hilft nicht beim Lernen von Geographie-Fakten!
+                    <strong>{{ $t('slides.myth.but.label') }}:</strong> {{ $t('slides.myth.but.text') }}
                   </div>
                 </div>
               </div>
               
               <div class="key-insight">
-                <h4>💡 Die Lösung:</h4>
-                <p>Der <strong>Lernstil</strong> muss zur <strong>Lerndomäne</strong> passen.</p>
-                <p>Verschiedene Inhalte brauchen verschiedene Ansätze.</p>
+                <h4>💡 {{ $t('slides.myth.solution.title') }}:</h4>
+                <p>{{ $t('slides.myth.solution.text') }}</p>
+                <p>{{ $t('slides.myth.solution.context') }}</p>
               </div>
               
               <div class="experiment-explanation">
-                <h4><b>🔬 Unser Experiment:</b></h4>
+                <h4><b>🔬 {{ $t('slides.myth.experiment.title') }}:</b></h4>
                 <div class="experiment-details">
                   <div class="experiment-item">
                     <span class="number">10</span>
-                    <span>Begriffe zum Einprägen</span>
+                    <span>{{ $t('slides.myth.experiment.termsToMemorize') }}</span>
                   </div>
                   <div class="experiment-comparison">
                     <div class="method">
-                      <strong>Einzeltyp:</strong> Nur visuell, auditiv oder text
+                      <strong>{{ $t('slides.myth.experiment.singleType.label') }}:</strong> {{ $t('slides.myth.experiment.singleType.text') }}
                     </div>
                     <div class="method highlighted">
-                      <strong>Mixed:</strong> Alle drei kombiniert
+                      <strong>{{ $t('slides.myth.experiment.mixed.label') }}:</strong> {{ $t('slides.myth.experiment.mixed.text') }}
                     </div>
                   </div>
                 </div>
               </div>
 
               <div class="key-conclusion">
-                <h4>✅ Studien zeigen:</h4>
-                <p><strong>Mixed</strong> funktioniert am besten!</p>
+                <h4>✅ {{ $t('slides.myth.conclusion.title') }}:</h4>
+                <p><strong>{{ $t('slides.myth.conclusion.text') }}</strong></p>
               </div>
             </div>
           </div>
 
           <!-- Slide 5: Recall Zeit -->
           <div v-if="currentSlide === 4" class="slide-content recall-time">
-            <h2 class="slide-title">Durchschnittliche Recall-Zeit</h2>
+            <h2 class="slide-title">{{ $t('slides.recallTime.title') }}</h2>
             <div class="time-display">
               <div class="clock-icon">🕐</div>
               <div class="time-value">
                 {{ formatTime(slides[4]?.value || 0) }}
               </div>
-              <div class="time-unit">Sekunden</div>
+              <div class="time-unit">{{ $t('slides.recallTime.unit') }}</div>
             </div>
             
             <div class="time-context">
-              <p>Wie lange braucht ihr durchschnittlich, um euch an die 10 Begriffe zu erinnern?</p>
+              <p>{{ $t('slides.recallTime.description') }}</p>
             </div>
           </div>
 
           <!-- Slide 6: Besucherzahl -->
           <div v-if="currentSlide === 5" class="slide-content visitor-count">
-            <h2 class="slide-title">👥 Bisherige Teilnehmer</h2>
+            <h2 class="slide-title">👥 {{ $t('slides.visitors.title') }}</h2>
             <div class="counter-display">
               <div class="visitor-icons">
                 <span v-for="n in Math.min(45, slides[5]?.value || 0)" :key="n" class="visitor-icon">👤</span>
               </div>
               <div class="count-number">{{ slides[5]?.value || 0 }}</div>
-              <div class="count-label">Personen haben bereits teilgenommen</div>
+              <div class="count-label">{{ $t('slides.visitors.description') }}</div>
             </div>
             
             <div class="participation-info">
               <div class="participation-item">
                 <div class="participation-icon">🎯</div>
-                <div class="participation-text">Jeder Test hilft uns, den Lerntypen-Mythos zu verstehen</div>
+                <div class="participation-text">{{ $t('slides.visitors.info.test') }}</div>
               </div>
               <div class="participation-item">
                 <div class="participation-icon">📊</div>
-                <div class="participation-text">Deine Daten fließen in die Live-Statistik ein</div>
+                <div class="participation-text">{{ $t('slides.visitors.info.data') }}</div>
               </div>
               <div class="participation-item">
                 <div class="participation-icon">🧪</div>
-                <div class="participation-text">Wissenschaft zum Anfassen und Mitmachen!</div>
+                <div class="participation-text">{{ $t('slides.visitors.info.science') }}</div>
               </div>
             </div>
           </div>
@@ -491,8 +490,6 @@ const getStyleIcon = (style: string) => {
   height: 100%;
   background: linear-gradient(90deg, #4CAF50, #8BC34A);
   border-radius: 20px;
-  animation: fillBar 2s ease-out;
-  transition: transform 0.5s ease;
   transform-origin: left;
 }
 
@@ -884,15 +881,6 @@ const getStyleIcon = (style: string) => {
   100% {
     transform: translate(-50%, -50%) scale(1.4);
     opacity: 0;
-  }
-}
-
-@keyframes fillBar {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
   }
 }
 

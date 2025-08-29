@@ -43,5 +43,71 @@
     "startQuiz": "Quiz Starten"
   },
 
-  "now-playing": "Wird gerade abgespielt.."
+  "now-playing": "Wird gerade abgespielt..",
+
+  "exhibition": {
+    "interactive": "Interactive Exhibition"
+  },
+  "common": {
+    "loading": "Lädt..."
+  },
+  "slides": {
+    "popularStyle": {
+      "title": "Beliebtester Lernstil",
+      "leading": "führt momentan",
+      "description": "Welcher Lernstil wird am häufigsten gewählt? Die Echtzeitauswertung zeigt die aktuellen Präferenzen!"
+    },
+    "averageScore": {
+      "title": "Durchschnitts-Score pro Lernstil",
+      "description": "Wie erfolgreich sind die verschiedenen Lernstrategien beim Begriffe-Recall?",
+      "explanation": "Durchschnittlicher Anteil korrekt erinnerter Begriffe pro Lernstil"
+    },
+    "myth": {
+      "title": "Der Lerntypen-Mythos",
+      "header": "Es gibt keine universellen Lerntypen!",
+      "example": {
+        "label": "Beispiel",
+        "text": "Wer gut durch Hören lernt, kann damit vielleicht besser Musik lernen..."
+      },
+      "but": {
+        "label": "Aber",
+        "text": "...das hilft nicht beim Lernen von Geographie-Fakten!"
+      },
+      "solution": {
+        "title": "Die Lösung",
+        "text": "Der Lernstil muss zur Lerndomäne passen.",
+        "context": "Verschiedene Inhalte brauchen verschiedene Ansätze."
+      },
+      "experiment": {
+        "title": "Unser Experiment",
+        "termsToMemorize": "Begriffe zum Einprägen",
+        "singleType": {
+          "label": "Einzeltyp",
+          "text": "Nur visuell, auditiv oder text"
+        },
+        "mixed": {
+          "label": "Mixed",
+          "text": "Alle drei kombiniert"
+        }
+      },
+      "conclusion": {
+        "title": "Studien zeigen",
+        "text": "Mixed funktioniert am besten!"
+      }
+    },
+    "recallTime": {
+      "title": "Durchschnittliche Recall-Zeit",
+      "unit": "Sekunden",
+      "description": "Wie lange braucht ihr durchschnittlich, um euch an die 10 Begriffe zu erinnern?"
+    },
+    "visitors": {
+      "title": "Bisherige Teilnehmer",
+      "description": "Personen haben bereits teilgenommen",
+      "info": {
+        "test": "Jeder Test hilft uns, den Lerntypen-Mythos zu verstehen",
+        "data": "Deine Daten fließen in die Live-Statistik ein",
+        "science": "Wissenschaft zum Anfassen und Mitmachen!"
+      }
+    }
+  }
 }

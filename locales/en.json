@@ -43,5 +43,71 @@
     "startQuiz": "Start Quiz"
   },
 
-  "now-playing": "now playing.."
+  "now-playing": "now playing..",
+
+  "exhibition": {
+    "interactive": "Interactive Exhibition"
+  },
+  "common": {
+    "loading": "Loading..."
+  },
+  "slides": {
+    "popularStyle": {
+      "title": "Most Popular Learning Style",
+      "leading": "currently leading",
+      "description": "Which learning style is chosen most frequently? The real-time analysis shows current preferences!"
+    },
+    "averageScore": {
+      "title": "Average Score per Learning Style",
+      "description": "How successful are different learning strategies in term recall?",
+      "explanation": "Average percentage of correctly remembered terms per learning style"
+    },
+    "myth": {
+      "title": "The Learning Types Myth",
+      "header": "There are no universal learning types!",
+      "example": {
+        "label": "Example",
+        "text": "Someone who learns well through hearing might be better at learning music..."
+      },
+      "but": {
+        "label": "But",
+        "text": "...that doesn't help with learning geography facts!"
+      },
+      "solution": {
+        "title": "The Solution",
+        "text": "The learning style must match the learning domain.",
+        "context": "Different content requires different approaches."
+      },
+      "experiment": {
+        "title": "Our Experiment",
+        "termsToMemorize": "terms to memorize",
+        "singleType": {
+          "label": "Single type",
+          "text": "Only visual, auditory or text"
+        },
+        "mixed": {
+          "label": "Mixed",
+          "text": "All three combined"
+        }
+      },
+      "conclusion": {
+        "title": "Studies show",
+        "text": "Mixed works best!"
+      }
+    },
+    "recallTime": {
+      "title": "Average Recall Time",
+      "unit": "seconds",
+      "description": "How long does it take you on average to remember the 10 terms?"
+    },
+    "visitors": {
+      "title": "Previous Participants",
+      "description": "people have already participated",
+      "info": {
+        "test": "Each test helps us understand the learning types myth",
+        "data": "Your data contributes to the live statistics",
+        "science": "Hands-on science you can participate in!"
+      }
+    }
+  }
 }
